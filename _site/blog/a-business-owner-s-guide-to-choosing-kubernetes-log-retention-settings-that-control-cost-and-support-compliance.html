@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>A Business Owner’s Guide to Choosing Kubernetes Log Retention Settings That Control Cost and Support Compliance | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="A Business Owner’s Guide to Choosing Kubernetes Log Retention Settings That Control Cost and Support Compliance" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to a business owner’s guide to choosing kubernetes log retention settings that control cost and support compliance" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to a business owner’s guide to choosing kubernetes log retention settings that control cost and support compliance" />
+<link rel="canonical" href="http://localhost:4000/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance" />
+<meta property="og:url" content="http://localhost:4000/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-17T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-17T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance.webp" />
+<meta name="twitter:title" content="A Business Owner’s Guide to Choosing Kubernetes Log Retention Settings That Control Cost and Support Compliance" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-12-17T10:00:00+05:30","datePublished":"2026-12-17T10:00:00+05:30","description":"A practical business guide to a business owner’s guide to choosing kubernetes log retention settings that control cost and support compliance","headline":"A Business Owner’s Guide to Choosing Kubernetes Log Retention Settings That Control Cost and Support Compliance","image":"http://localhost:4000/images/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance"},"url":"http://localhost:4000/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/a-business-owner-s-guide-to-choosing-kubernetes-log-retention-settings-that-control-cost-and-support-compliance.webp"
+              alt="A Business Owner’s Guide to Choosing Kubernetes Log Retention Settings That Control Cost and Support Compliance"
+              class="card-img-top rounded"
+              title="A Business Owner’s Guide to Choosing Kubernetes Log Retention Settings That Control Cost and Support Compliance"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">A Business Owner’s Guide to Choosing Kubernetes Log Retention Settings That Control Cost and Support Compliance</h1>
+            <time>
+              17 Dec 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>Choosing how long to keep logs in a Kubernetes environment is a business decision as much as a technical one. Retention settings determine how long records of application behavior, cluster events, and system activity remain available. Those records influence whether your team can diagnose incidents after the fact, whether you can satisfy contractual or regulatory recordkeeping expectations, and how much you spend each month on storage, indexing, and the people time required to manage log pipelines. For business owners investing in DevOps to improve reliability and reduce cost, log retention is a practical lever: set it too short and you risk blind spots during investigations or audits; set it too long and you pay for data that rarely earns its keep while expanding the surface area you must secure.</p>
+
+<h2 id="what-logs-are-in-a-kubernetes-context">What logs are in a Kubernetes context</h2>
+
+<p>In Kubernetes, logs commonly come from several places. Application containers typically write to standard output and standard error; the container runtime on each node captures that stream and makes it available through node-level files managed by the runtime and the kubelet. System components such as the kubelet and container runtime also produce logs on nodes. Cluster control plane components may emit logs depending on where the cluster runs and how it is operated. The Kubernetes project describes this model in which containers write to their stdout and stderr and node-level mechanisms handle those files, with cluster-level logging often implemented by running agents or shipping logs to an external store. For a clear technical reference, see the <a href="https://kubernetes.io/docs/concepts/cluster-administration/logging/">Kubernetes Logging Architecture documentation</a>.</p>
+
+<p>Where those logs end up depends on your architecture. Some teams keep logs only on nodes for a brief period, relying on short-lived disk buffers and fast rotation. Others forward logs to centralized systems for search, alerting, and longer retention. Managed cloud logging services can ingest and store logs at scale; for example, Amazon describes Amazon CloudWatch Logs as a service for collecting, storing, and accessing log files from AWS resources and applications, which illustrates how centralized retention and access are typically handled in a managed model. See the <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html">What is Amazon CloudWatch Logs? documentation</a> for that service’s stated scope and capabilities.</p>
+
+<h2 id="tradeoffs-between-retention-length-cost-and-usefulness">Tradeoffs between retention length, cost, and usefulness</h2>
+
+<p>Retention length creates direct tradeoffs. Longer retention improves the chance that engineers can reconstruct what happened during an incident that was discovered days or weeks later, and it can help answer questions from security reviews or customer issues that surface after the fact. Shorter retention reduces the volume of stored data and can lower recurring costs for storage and, in many systems, for indexing and query capacity. The tradeoff is not only financial. Keeping more data means you must define who can access it, how long you keep it, and how you delete it reliably. Keeping too little means you may have no evidence when you need it most, which can lengthen outages, weaken post-incident learning, and create friction during audits.</p>
+
+<h2 id="security-implications-of-log-retention">Security implications of log retention</h2>
+
+<p>Security considerations should shape retention choices from the start. Logs often contain request paths, identifiers, headers, error messages, and sometimes payload fragments; if applications or system components log sensitive information such as personal data or secrets, extending retention extends the period during which that data must be protected and can be discovered by unauthorized users. Apply least-privilege access to log storage and search tools, separate duties where practical, and treat log archives with the same seriousness as other sensitive data stores. Encryption in transit and at rest is commonly expected in managed and self-managed designs, but encryption alone does not replace careful logging practices or access reviews. A longer retention window increases the impact of a compromised account or misconfigured storage location, so retention should be paired with clear schedules, automated deletion, and documented ownership of log data.</p>
+
+<h2 id="cost-drivers-business-owners-should-understand">Cost drivers business owners should understand</h2>
+
+<p>Costs come from multiple layers, and retention multiplies each of them. Volume is driven by application verbosity, the number of pods and nodes, traffic patterns, and how much debug information you emit in production. Ingestion and transport consume network and processing resources. Storage costs depend on how long data remains and whether you keep it in hot, searchable tiers or move it to lower-cost archival storage. Indexing and search can dominate spending in systems that build full-text indexes because those capabilities speed investigations but require compute and disk proportional to what you retain. Longer retention also increases the operational cost of governance: responding to access requests, running audits, and ensuring deletion policies execute as written. Some organizations accept higher per-gigabyte convenience from managed services in exchange for predictable scaling and less operational burden; others choose self-managed stacks to control infrastructure spending but take on capacity planning, upgrades, and reliability work. The business decision is which mix of cost, control, and effort matches your team’s capacity.</p>
+
+<h2 id="actionable-decisions-for-setting-retention">Actionable decisions for setting retention</h2>
+
+<p>Start with intent. Define the minimum retention needed for incident response by asking how far back investigations typically go and how quickly issues are discovered; many teams begin with a short hot window for active debugging and extend it only where there is a clear reason. Identify any contractual or regulatory requirements that apply to your industry and jurisdictions, then translate them into concrete retention periods and deletion rules; when requirements conflict with cost goals, document the rationale and an approved exception process. Estimate log volume drivers before changing retention by measuring current daily ingestion, peak spikes, and which namespaces or components produce the most noise, then set targets to reduce avoidable logging at the source. Use tiered retention when your tools support it: keep a smaller set of logs searchable for a limited time, move older data to lower-cost storage if you must keep it, and automate expiration so policy matches practice. Restrict sensitive data in logs through application and platform standards, because preventing sensitive entries is usually cheaper and safer than relying on long retention plus strict access controls. Enforce access control with least privilege, audit who can read or export logs, and protect log destinations with appropriate encryption and network controls consistent with your broader security program. Test retrieval and deletion by confirming you can find needed events in the retained window and that expired data is removed as intended. Assign an owner for log retention policy, review it on a schedule, and revisit decisions after major changes such as new services, traffic growth, or environment migrations.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<p>How long should we keep Kubernetes logs if we have no formal compliance requirement?<br />
+There is no universal number. Many organizations choose a short retention window for day-to-day troubleshooting and a slightly longer period only for systems where incidents are often discovered late or where root-cause analysis benefits from additional history. A practical approach is to base the initial window on observed investigation needs, measure storage and query costs, and extend only with a documented reason.</p>
+
+<p>Does keeping logs longer always improve security?<br />
+Not by itself. Longer retention can help investigations after an incident, but it also preserves more sensitive data and increases the impact of unauthorized access or misconfiguration. Security improves when retention limits are intentional, access is restricted, sensitive logging is reduced, and deletion is automated and verified.</p>
+
+<p>What is the biggest cost mistake business owners make with log retention?<br />
+A common mistake is setting one long retention period for all logs without distinguishing high-value operational logs from noisy, low-value output. That increases storage and search costs quickly. Tiered retention and reducing avoidable log volume at the source often matter more than negotiating storage prices alone.</p>
+
+<p>Should we centralize logs outside the cluster?<br />
+Centralization is often necessary for durable retention, search, and consistent access controls across nodes and clusters. The tradeoff is added pipeline complexity and ongoing cost. Decide based on operational maturity, reliability needs, and whether your team can run self-managed systems or benefits from managed ingestion and storage.</p>
+
+<p>How often should we review retention settings?<br />
+Review them when application architecture, traffic, regulatory obligations, or incident patterns change, and at least periodically on a set schedule. Compare actual ingestion, real investigation timelines, and spending against your original objectives so retention stays aligned with business needs.</p>
+
+<p>If you want help translating these choices into a practical plan for your Kubernetes environment and cost targets, you can reach the team at https://kubeify.com/contact</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

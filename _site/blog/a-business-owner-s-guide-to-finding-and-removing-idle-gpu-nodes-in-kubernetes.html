@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>A Business Owner’s Guide to Finding and Removing Idle GPU Nodes in Kubernetes | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="A Business Owner’s Guide to Finding and Removing Idle GPU Nodes in Kubernetes" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to a business owner’s guide to finding and removing idle gpu nodes in kubernetes" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to a business owner’s guide to finding and removing idle gpu nodes in kubernetes" />
+<link rel="canonical" href="http://localhost:4000/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes" />
+<meta property="og:url" content="http://localhost:4000/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-15T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-15T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes.webp" />
+<meta name="twitter:title" content="A Business Owner’s Guide to Finding and Removing Idle GPU Nodes in Kubernetes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-12-15T10:00:00+05:30","datePublished":"2026-12-15T10:00:00+05:30","description":"A practical business guide to a business owner’s guide to finding and removing idle gpu nodes in kubernetes","headline":"A Business Owner’s Guide to Finding and Removing Idle GPU Nodes in Kubernetes","image":"http://localhost:4000/images/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes"},"url":"http://localhost:4000/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/a-business-owner-s-guide-to-finding-and-removing-idle-gpu-nodes-in-kubernetes.webp"
+              alt="A Business Owner’s Guide to Finding and Removing Idle GPU Nodes in Kubernetes"
+              class="card-img-top rounded"
+              title="A Business Owner’s Guide to Finding and Removing Idle GPU Nodes in Kubernetes"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">A Business Owner’s Guide to Finding and Removing Idle GPU Nodes in Kubernetes</h1>
+            <time>
+              15 Dec 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>GPU-powered Kubernetes clusters can unlock real business value when they support machine learning, data processing, or specialized compute workloads. They can also quietly drain budgets when nodes sit idle. For a business owner building a DevOps practice, this is not just an infrastructure nuisance. It is a cost-control and operational discipline problem: every unused GPU node represents spend that produces no customer value, while every rushed removal risks disrupting teams that depend on reliable compute.</p>
+
+<p>The goal is not to eliminate all spare capacity. The goal is to make GPU capacity intentional. That means knowing which nodes are actually idle, understanding why they are idle, deciding when removal is safe, and putting guardrails in place so the same waste does not return next month.</p>
+
+<h2 id="why-idle-gpu-nodes-deserve-executive-attention">Why idle GPU nodes deserve executive attention</h2>
+
+<p>GPU nodes are usually priced far above general-purpose nodes. When one sits idle, the loss is straightforward: you pay for compute, storage, and often attached networking resources without getting useful work in return. The less visible cost is operational noise. Idle nodes can distort capacity planning, confuse scheduling decisions, and create a false sense that the cluster is “ready” for new workloads when it is really just overbuilt.</p>
+
+<p>For business owners, the impact shows up in three places:</p>
+
+<ul>
+  <li><strong>Margin pressure:</strong> infrastructure spend grows faster than the value delivered by the workloads running on it.</li>
+  <li><strong>Slower decision-making:</strong> teams argue from incomplete signals because cluster usage and ownership are unclear.</li>
+  <li><strong>Higher platform risk:</strong> ad hoc cleanup efforts can interrupt production jobs if there is no standard process.</li>
+</ul>
+
+<p>A healthy Kubernetes platform treats GPU nodes as scarce, measurable assets. That mindset connects engineering decisions to business outcomes without requiring you to micromanage the cluster.</p>
+
+<h2 id="what-idle-really-means-for-a-gpu-node">What “idle” really means for a GPU node</h2>
+
+<p>An idle GPU node is not always a node with zero activity. In practice, you need to distinguish between several states:</p>
+
+<ol>
+  <li><strong>Truly unused:</strong> no meaningful pods are running, and the GPU is not allocated.</li>
+  <li><strong>Allocated but underutilized:</strong> a pod has claimed a GPU, but the workload is barely using it or has stalled.</li>
+  <li><strong>Reserved for good reason:</strong> the node is empty now but intentionally kept for burst capacity, maintenance windows, or compliance boundaries.</li>
+  <li><strong>Unschedulable but still billed:</strong> the node was cordoned or tainted and forgotten, so it runs no new work yet still costs money.</li>
+</ol>
+
+<p>This distinction matters because the wrong action can be expensive in a different way. Deleting a truly unused node saves money. Deleting a node that was reserved for a predictable batch window can delay delivery and force emergency scaling.</p>
+
+<h2 id="how-to-find-idle-gpu-nodes-in-practice">How to find idle GPU nodes in practice</h2>
+
+<p>Start with inventory and ownership. You need a reliable list of GPU-capable nodes and the teams or workloads expected to use them. The Kubernetes documentation on <a href="https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/">scheduling GPUs</a> explains that GPU resources are exposed through device plugins and requested explicitly, commonly as <code class="language-plaintext highlighter-rouge">nvidia.com/gpu</code>. That gives you a concrete signal: nodes that advertise GPU capacity and pods that request it.</p>
+
+<p>A practical discovery workflow looks like this:</p>
+
+<ul>
+  <li><strong>List GPU nodes:</strong> use <code class="language-plaintext highlighter-rouge">kubectl get nodes</code> with labels or inspect node capacity to find nodes advertising GPU resources.</li>
+  <li><strong>Check allocatable versus requested resources:</strong> <code class="language-plaintext highlighter-rouge">kubectl describe node &lt;name&gt;</code> shows capacity, allocatable resources, and running pods. If GPU capacity is present but no pod requests it, that is a strong idle signal.</li>
+  <li><strong>Inspect live usage:</strong> if your cluster runs a metrics pipeline, <code class="language-plaintext highlighter-rouge">kubectl top node</code> and <code class="language-plaintext highlighter-rouge">kubectl top pod</code> can help spot nodes with little CPU or memory activity. The Kubernetes <a href="https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/">resource metrics pipeline</a> documentation describes how <code class="language-plaintext highlighter-rouge">kubectl top</code> depends on Metrics Server and what it measures.</li>
+  <li><strong>Look for stranded nodes:</strong> review nodes that are cordoned, have taints no workload tolerates, or belong to a node pool with no recent scheduled jobs.</li>
+  <li><strong>Confirm workload intent:</strong> check whether the node is attached to a paused experiment, a completed batch job, or a forgotten manual scale-up.</li>
+</ul>
+
+<p>Do not rely on a single indicator. A node can look quiet in CPU metrics while still holding an allocated GPU. Conversely, a node may show system activity but no business workload. The best decision comes from combining scheduler data, metrics, and ownership context.</p>
+
+<h2 id="deciding-whether-a-node-can-be-removed-safely">Deciding whether a node can be removed safely</h2>
+
+<p>Before removal, define a simple decision rule. A good rule is specific enough to be repeated and strict enough to prevent accidents.</p>
+
+<p>A node is usually a removal candidate when all of the following are true:</p>
+
+<ul>
+  <li>No critical pods are running on it.</li>
+  <li>No GPU resources are actively allocated to important workloads.</li>
+  <li>The node is not required for an upcoming scheduled job or reserved capacity commitment.</li>
+  <li>The workload owner confirms it is not needed.</li>
+  <li>The cluster can absorb the change without violating availability expectations.</li>
+</ul>
+
+<p>A node should usually stay when any of these are true:</p>
+
+<ul>
+  <li>It is the only GPU-capable node in a region, zone, or environment.</li>
+  <li>It runs long-lived jobs that would be costly to restart.</li>
+  <li>It hosts workloads with strict placement requirements.</li>
+  <li>You lack observability to confirm real usage.</li>
+</ul>
+
+<p>This is where tradeoffs become concrete. Aggressive cleanup lowers spend quickly but increases the chance of disruption. Conservative cleanup protects teams but leaves waste in place. The right balance depends on how predictable your GPU workloads are. If demand is bursty and startup times are long, a small buffer may be rational. If nodes were created manually for one-off tasks, keeping them around “just in case” is usually an expensive habit.</p>
+
+<h2 id="removing-nodes-and-preventing-the-problem-from-returning">Removing nodes and preventing the problem from returning</h2>
+
+<p>Once you identify a safe candidate, use a controlled removal sequence:</p>
+
+<ol>
+  <li><strong>Cordon the node</strong> to prevent new pods from scheduling on it.</li>
+  <li><strong>Drain the node</strong> so existing workloads are evicted gracefully.</li>
+  <li><strong>Verify dependencies</strong> such as persistent volumes, daemonsets, and node-local data.</li>
+  <li><strong>Delete the node from the cluster and deprovision the underlying machine</strong> through your infrastructure workflow.</li>
+  <li><strong>Record the reason</strong> so the next review can distinguish intentional capacity from accidental leftovers.</li>
+</ol>
+
+<p>Technical controls can prevent repeat waste:</p>
+
+<ul>
+  <li><strong>Autoscaling:</strong> configure node pools so GPU nodes can scale down when demand drops. Test scale-down behavior carefully, because large images and model startup times can make aggressive settings painful.</li>
+  <li><strong>Explicit requests and limits:</strong> require workloads to request GPU resources properly. The Kubernetes GPU scheduling guidance makes clear that GPU access depends on declared resource requests, which also improves accountability.</li>
+  <li><strong>Taints and tolerations:</strong> keep general workloads off GPU nodes so expensive machines are not consumed by jobs that do not need them.</li>
+  <li><strong>Quotas and budgets:</strong> set namespace-level limits and internal review thresholds for GPU usage.</li>
+  <li><strong>Ownership labels:</strong> label nodes and workloads with team, purpose, and expiration date to make cleanup decisions faster.</li>
+</ul>
+
+<p>These controls create a system where cost management is part of normal operations, not an emergency project.</p>
+
+<h2 id="tradeoffs-security-and-cost-controls">Tradeoffs, security, and cost controls</h2>
+
+<p>Removing idle GPU nodes is a financial decision with technical consequences. The main tradeoffs are:</p>
+
+<ul>
+  <li><strong>Cost versus readiness:</strong> fewer idle nodes reduce spend, but cold starts can slow experimentation or batch processing.</li>
+  <li><strong>Automation versus oversight:</strong> autoscaling reduces manual work, but poor settings can remove nodes too slowly or too quickly.</li>
+  <li><strong>Central control versus team autonomy:</strong> strict quotas prevent waste, but overly tight limits can block legitimate work.</li>
+</ul>
+
+<p>Security belongs in the same conversation. Node removal is a privileged action. Limit who can cordon, drain, or delete nodes using Kubernetes role-based access control. Treat GPU workloads as potentially sensitive, especially when they process proprietary data or model artifacts. Before draining a node, confirm where logs, temporary files, and cached model data are stored, and make sure deletion follows your organization’s access and data-handling expectations. Operationally, use a change window for shared clusters and keep an audit trail of who removed what and why.</p>
+
+<p>The most actionable cost controls are simple:</p>
+
+<ul>
+  <li>Define what “idle” means in your environment.</li>
+  <li>Review GPU node utilization on a fixed schedule.</li>
+  <li>Require an owner and expiration date for manually created GPU nodes.</li>
+  <li>Separate experimental GPU pools from production GPU pools.</li>
+  <li>Track removal decisions so patterns become visible.</li>
+</ul>
+
+<p>These steps are modest, but they turn GPU spending from a vague concern into a managed process.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<h3 id="how-often-should-a-business-review-idle-gpu-nodes">How often should a business review idle GPU nodes?</h3>
+
+<p>Often enough that waste does not accumulate unnoticed, but not so often that teams spend their week chasing normal fluctuations. For many organizations, a recurring weekly or biweekly review works well, with additional checks after large training runs or infrastructure changes.</p>
+
+<h3 id="is-an-empty-gpu-node-always-safe-to-delete">Is an empty GPU node always safe to delete?</h3>
+
+<p>No. An empty node may be intentionally reserved, waiting for a scheduled job, or isolated by taints. Confirm scheduling state, ownership, and near-term demand before taking action.</p>
+
+<h3 id="should-we-rely-only-on-autoscaling">Should we rely only on autoscaling?</h3>
+
+<p>Autoscaling helps, but it is not a complete answer. It needs correct labels, taints, resource requests, and scale-down settings. Manual reviews still matter for catching misconfigured pools and abandoned nodes.</p>
+
+<h3 id="what-is-the-biggest-business-risk-in-cleanup">What is the biggest business risk in cleanup?</h3>
+
+<p>The biggest risk is removing capacity that a team expected to use, which can delay work and erode trust in the platform. Clear ownership, simple approval rules, and auditable actions reduce that risk.</p>
+
+<h3 id="what-is-the-biggest-business-risk-in-doing-nothing">What is the biggest business risk in doing nothing?</h3>
+
+<p>The biggest risk is silent, recurring spend. Idle GPU nodes can become normalized overhead, making the platform look more expensive than it needs to be and hiding problems in scheduling discipline.</p>
+
+<p>If you want help building a practical Kubernetes cost-control process around GPU workloads, you can start a conversation with the Kubeify team at <a href="https://kubeify.com/contact">https://kubeify.com/contact</a>.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

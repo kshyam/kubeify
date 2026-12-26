@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>How Business Owners Can Vet an AI Agent’s Third-Party Dependencies Before Go-Live | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How Business Owners Can Vet an AI Agent’s Third-Party Dependencies Before Go-Live" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to how business owners can vet an ai agent’s third-party dependencies before go-live" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to how business owners can vet an ai agent’s third-party dependencies before go-live" />
+<link rel="canonical" href="http://localhost:4000/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live" />
+<meta property="og:url" content="http://localhost:4000/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-06T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-06T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live.webp" />
+<meta name="twitter:title" content="How Business Owners Can Vet an AI Agent’s Third-Party Dependencies Before Go-Live" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-12-06T10:00:00+05:30","datePublished":"2026-12-06T10:00:00+05:30","description":"A practical business guide to how business owners can vet an ai agent’s third-party dependencies before go-live","headline":"How Business Owners Can Vet an AI Agent’s Third-Party Dependencies Before Go-Live","image":"http://localhost:4000/images/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live"},"url":"http://localhost:4000/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/how-business-owners-can-vet-an-ai-agent-s-third-party-dependencies-before-go-live.webp"
+              alt="How Business Owners Can Vet an AI Agent's Third-Party Dependencies Before Go-Live"
+              class="card-img-top rounded"
+              title="How Business Owners Can Vet an AI Agent's Third-Party Dependencies Before Go-Live"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">How Business Owners Can Vet an AI Agent's Third-Party Dependencies Before Go-Live</h1>
+            <time>
+              06 Dec 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>The model is the part everyone demos. The dependencies are the part that decides whether the demo survives contact with production. An AI agent is rarely a single product. It is a model endpoint, an orchestration framework, one or more tools or plugins, an authentication library, a vector store client, a container base image, and often a hosted retrieval or search API stitched together. Each of those is a third-party dependency, and each can change, break, or be compromised without anyone touching your code.</p>
+
+<p>For a business owner, the go-live question is not “does it work in the demo?” It is “can I name who supplies every piece, what each piece can reach, and what it costs me when it misbehaves?” That is a business control, and it deserves the same scrutiny you would give a contract or a hire.</p>
+
+<h2 id="build-an-inventory-before-you-argue-about-risk">Build an inventory before you argue about risk</h2>
+
+<p>You cannot vet what you have not listed. The first decision is scope: count every component that runs at inference time, not just the libraries your build installs. Agents pull in tools loaded dynamically, plugin manifests, and servers that expose capabilities over a protocol, plus the hosted APIs those tools call. These behave like build-time dependencies but arrive later and change faster.</p>
+
+<p>Record, for each dependency: the source and maintainer, the exact version, the license, the last release date, and who on your team owns it. Keep this list in the repository, not in a wiki that drifts. The open <a href="https://cyclonedx.org/docs/1.6/">CycloneDX specification</a> gives you a structured format for a software bill of materials, and its schema covers machine-learning components alongside ordinary libraries, so you can track models and their supporting packages in one place. A plain spreadsheet is acceptable at first; the format matters less than the discipline of keeping it current.</p>
+
+<h2 id="prove-that-what-you-tested-is-what-you-deploy">Prove that what you tested is what you deploy</h2>
+
+<p>A vendor can publish a clean release and a compromised one under the same name. Pinning exact versions and generating lockfiles closes part of that gap by removing silent upgrades. Hash checking closes more. Python’s packaging tooling documents <a href="https://pip.pypa.io/en/stable/topics/secure-installs/">hash-checking mode</a>, which refuses to install a package whose downloaded file does not match an expected digest, so a swapped artifact fails the build rather than reaching production.</p>
+
+<p>Build provenance goes a step further. <a href="https://slsa.dev/spec/v1.0/levels">SLSA</a> defines progressive levels describing how much you can trust that an artifact was built from the source it claims, with higher levels requiring a hardened build platform and non-falsifiable provenance. Ask whether your critical dependencies publish signed provenance or attestations, and prefer those that do. The tradeoff is real: strict pinning slows down security patches, because every upgrade becomes a deliberate act. That is the point. Pair pinning with automated update pull requests and a person who reviews the diff, and you get control without freezing the stack.</p>
+
+<h2 id="bound-what-the-agent-is-allowed-to-do">Bound what the agent is allowed to do</h2>
+
+<p>Dependencies in an agent do not just read data; they act. The <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP GenAI guidance on excessive agency</a> describes the risk plainly: when an agent is granted more functionality, permission, or autonomy than the task needs, a small error or a manipulated input can trigger a large real-world action. The same project’s entry on <a href="https://genai.owasp.org/llmrisk/llm032025-supply-chain/">supply chain risk</a> frames third-party components and models as part of the attack surface rather than as trusted helpers.</p>
+
+<p>The practical control is least privilege applied per tool, not per agent. Give each tool its own credential with the narrowest scope that still works, prefer short-lived tokens over long-lived keys, and never hand a shared service account broad rights because it is convenient. Where a dependency speaks OAuth, follow the <a href="https://www.rfc-editor.org/rfc/rfc9700.html">OAuth 2.0 Security Best Current Practice</a> rather than a pattern copied from an old tutorial. Separate read-only actions from irreversible ones: let reads run automatically, and require a human approval step for writes, payments, deletions, or anything that sends a message to a customer. Yes, approvals reduce automation. That is the tradeoff you are buying, and you can narrow the gate over time as evidence accumulates.</p>
+
+<h2 id="map-where-your-data-actually-goes">Map where your data actually goes</h2>
+
+<p>Every retrieval call and tool invocation is a potential outbound transfer. Sending a document to an embedding provider, or a customer record to a SaaS tool, moves data across a boundary you may not control. Before go-live, write down what leaves your environment, to whom, under what retention terms, and whether it may be used for model training. Contract language is necessary but insufficient; add a technical backstop with an egress allowlist or a proxy that logs destinations, and redact sensitive fields before they leave. Expect a latency and cost penalty for that inspection, and decide per data class whether it is worth paying.</p>
+
+<h2 id="treat-model-and-prompt-versions-as-dependencies">Treat model and prompt versions as dependencies</h2>
+
+<p>Hosted model endpoints change underneath you. A provider may deprecate a version, adjust behavior, or update a default. Where the provider lets you pin a model version, pin it, and track deprecation notices as you would a library’s end-of-life. Your prompts and tool schemas are dependencies too: a small wording change can alter which tool the agent calls. Keep a regression suite of representative tasks and run it whenever a model, prompt, or tool schema changes, so drift is caught by a test rather than by a customer.</p>
+
+<h2 id="price-the-dependency-not-just-the-token">Price the dependency, not just the token</h2>
+
+<p>Agent costs compound in ways a chat demo hides. Loops, retries, and multi-step tool calls multiply the number of model invocations per task, so token price alone tells you little. Add per-call fees from tools and search APIs, vector storage, and egress. Set hard budget caps and per-task limits, and alert on spend anomalies rather than discovering them on the invoice. Sometimes a cheaper model needs more retries and costs more per completed task; measure cost per successful outcome, not cost per token. This is where a DevOps habit of watching unit economics pays for itself.</p>
+
+<h2 id="plan-the-exit-and-the-kill-switch">Plan the exit and the kill switch</h2>
+
+<p>Ask each critical vendor what happens if they raise prices, get acquired, or disappear. You want a service level agreement, a breach-notification clause, named subprocessors, data-deletion terms, and audit rights proportionate to the data you share. Then design for exit: keep the orchestration layer thin enough that swapping a model or a retrieval provider is a configuration change, not a rewrite. Build a kill switch that disables a tool or the whole agent without a deploy, and rehearse it once before go-live.</p>
+
+<h2 id="the-go-live-gate">The go-live gate</h2>
+
+<p>Before you ship, be able to answer yes to each of these: every runtime dependency is inventoried with a named owner; critical artifacts are pinned and, where possible, hash-checked with provenance; each tool holds a scoped, short-lived credential; irreversible actions require approval; data egress is documented and monitored; model, prompt, and tool versions are pinned and tested; budgets and caps are set; and a kill switch has been tested. If a vendor cannot support these answers, that is a decision about risk appetite, not a technical detail.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+
+<p><strong>Do we really need a bill of materials for an AI agent, or is that only for containers?</strong>
+You need it for anything you deploy and must defend later. An agent’s runtime tools and hosted APIs are dependencies even though they are not compiled into your image, and a bill of materials is simply the list that lets you answer “what are we running?” during an incident.</p>
+
+<p><strong>Is pinning every dependency to an exact version safe?</strong>
+It is safer than floating ranges, but it trades freshness for control. Pin exactly, then automate update pull requests and review them, so patches arrive deliberately instead of silently or not at all.</p>
+
+<p><strong>How much should we trust a vendor’s security questionnaire?</strong>
+Treat it as a starting claim, not evidence. Prefer artifacts you can verify yourself, such as signed provenance, a published bill of materials, scoped credentials in their integration docs, and clear data-retention terms.</p>
+
+<p><strong>What is the minimum we should do before go-live?</strong>
+Inventory the runtime dependencies, scope every credential down, gate irreversible actions behind approval, and test a kill switch. Those four steps remove the largest exposures without a large engineering project.</p>
+
+<p><strong>Who should own dependency vetting?</strong>
+One accountable person, usually whoever owns the agent in production, supported by security and legal for contracts and data terms. Diffuse ownership is how dependencies quietly go unreviewed.</p>
+
+<p><strong>What if a dependency becomes unmaintained?</strong>
+Decide early whether you can replace it, fork it, or accept the risk with compensating controls such as network restrictions and extra monitoring. Write the decision down so the next person inherits reasoning, not surprise.</p>
+
+<p>If you want a second set of eyes on the dependency and cost picture before your agent goes live, <a href="https://kubeify.com/contact">talk to the Kubeify team</a>. Bring your inventory and your open questions; a short review now is cheaper than an incident later.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>A Business Owner’s Checklist for Right-Sizing Kubernetes Persistent Volumes to Cut Wasted Storage Spend | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="A Business Owner’s Checklist for Right-Sizing Kubernetes Persistent Volumes to Cut Wasted Storage Spend" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to a business owner’s checklist for right-sizing kubernetes persistent volumes to cut wasted storage spend" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to a business owner’s checklist for right-sizing kubernetes persistent volumes to cut wasted storage spend" />
+<link rel="canonical" href="http://localhost:4000/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend" />
+<meta property="og:url" content="http://localhost:4000/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-21T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-21T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend.webp" />
+<meta name="twitter:title" content="A Business Owner’s Checklist for Right-Sizing Kubernetes Persistent Volumes to Cut Wasted Storage Spend" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-12-21T10:00:00+05:30","datePublished":"2026-12-21T10:00:00+05:30","description":"A practical business guide to a business owner’s checklist for right-sizing kubernetes persistent volumes to cut wasted storage spend","headline":"A Business Owner’s Checklist for Right-Sizing Kubernetes Persistent Volumes to Cut Wasted Storage Spend","image":"http://localhost:4000/images/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend"},"url":"http://localhost:4000/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/a-business-owner-s-checklist-for-right-sizing-kubernetes-persistent-volumes-to-cut-wasted-storage-spend.webp"
+              alt="A Business Owner's Checklist for Right-Sizing Kubernetes Persistent Volumes to Cut Wasted Storage Spend"
+              class="card-img-top rounded"
+              title="A Business Owner's Checklist for Right-Sizing Kubernetes Persistent Volumes to Cut Wasted Storage Spend"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">A Business Owner's Checklist for Right-Sizing Kubernetes Persistent Volumes to Cut Wasted Storage Spend</h1>
+            <time>
+              21 Dec 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>For business owners running applications on Kubernetes, persistent storage is easy to overlook until the bill or an outage forces attention. Persistent Volumes (PVs) often start as a quick engineering decision: pick a size that feels safe, attach it to a workload, and move on. Over time, those cautious choices accumulate. Volumes sit half-empty, forgotten disks survive after applications are retired, and teams provision expensive storage tiers for data that does not need them. The result is a quiet but steady drain on cash and operational focus.</p>
+
+<p>Right-sizing persistent volumes is not just a technical cleanup task. It is a cost-control habit that connects engineering decisions to business outcomes. When storage requests match actual needs, you reduce waste, make capacity planning more predictable, and lower the risk of surprise limits during growth. The checklist below is designed for leaders who want practical oversight without micromanaging engineers.</p>
+
+<h2 id="why-oversized-persistent-volumes-hurt-the-business">Why oversized persistent volumes hurt the business</h2>
+
+<p>Storage waste rarely appears as a single line item labeled “mistake.” It shows up as higher monthly infrastructure spend, slower environment creation, and extra effort spent managing avoidable capacity. Oversized volumes also distort planning. When every database or file store is requested at two or three times its likely need, forecasts become guesswork and budgets lose credibility.</p>
+
+<p>There is also an operational cost. Large, poorly tracked volumes make audits harder, complicate migrations, and increase the number of resources that must be secured and monitored. For a business building DevOps maturity, the goal is not to squeeze every gigabyte. The goal is to create a repeatable process where storage decisions are intentional, visible, and reversible.</p>
+
+<h2 id="a-practical-checklist-for-right-sizing">A practical checklist for right-sizing</h2>
+
+<h3 id="1-inventory-what-you-have-and-who-owns-it">1. Inventory what you have and who owns it</h3>
+
+<p>Start with a complete view of PersistentVolumeClaims (PVCs), the PersistentVolumes they bind to, and the workloads that use them. For each volume, record the namespace, application owner, requested size, storage class, and last known activity. Pay special attention to volumes that are no longer mounted by an active workload.</p>
+
+<p>This step is often where the quickest savings appear, because orphaned or unclear resources can be reviewed for retention or deletion. It also creates accountability. If no one owns a volume, no one is managing its cost or risk.</p>
+
+<p><strong>Action:</strong> Require an owner tag or label convention for every PVC and review unowned volumes on a fixed schedule.</p>
+
+<h3 id="2-measure-real-usage-not-requested-capacity">2. Measure real usage, not requested capacity</h3>
+
+<p>Requested size is a budgeting number; used size is the truth. Compare the two. Use application metrics, node-level filesystem data, or storage system reports to understand actual consumption and growth patterns. Look at peak usage, normal usage, and how quickly data grows after deployments or batch jobs.</p>
+
+<p>Avoid making decisions from a single snapshot. A volume may look empty right after a cleanup or full before a scheduled archive job. A short review window with clear notes is usually enough to separate temporary spikes from chronic overprovisioning.</p>
+
+<p><strong>Action:</strong> Define a simple threshold for review, such as volumes with consistently low utilization or volumes that have grown far beyond the team’s forecast.</p>
+
+<h3 id="3-match-storage-class-and-reclaim-policy-to-the-job">3. Match storage class and reclaim policy to the job</h3>
+
+<p>Not every workload needs the same performance or durability profile. Kubernetes uses StorageClasses to define how volumes are provisioned and which parameters apply, such as provisioner type and volume settings (see the Kubernetes <a href="https://kubernetes.io/docs/concepts/storage/storage-classes/">StorageClass documentation</a>). Choosing a high-performance class by default can be convenient, but it may lock you into unnecessary cost.</p>
+
+<p>Reclaim policy matters just as much. The Kubernetes <a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/">Persistent Volumes documentation</a> explains that a volume’s reclaim policy controls what happens after a claim is released, including options such as Retain and Delete. <code class="language-plaintext highlighter-rouge">Retain</code> can protect important data from accidental removal, but it can also leave behind paid-for storage if no cleanup process follows. <code class="language-plaintext highlighter-rouge">Delete</code> can reduce clutter, but it raises the stakes for backups and access controls.</p>
+
+<p><strong>Action:</strong> Document a default storage class for general workloads and explicit exceptions for databases, regulated data, or latency-sensitive systems.</p>
+
+<h3 id="4-right-size-requests-and-plan-for-growth-deliberately">4. Right-size requests and plan for growth deliberately</h3>
+
+<p>When you set a new PVC size, base it on observed usage plus a clear headroom buffer. The buffer should reflect recovery needs, deployment behavior, and the time it takes your team to respond to growth. A small, justified buffer is healthy; a large, habitual buffer is waste.</p>
+
+<p>Also understand platform limits before you promise flexibility. Kubernetes supports volume expansion for compatible storage backends when the StorageClass allows it, but shrinking an existing persistent volume is not a straightforward supported workflow. In practice, reducing size often means creating a new volume, migrating data, and validating the application. That tradeoff means it is better to start reasonably sized and expand when evidence supports it.</p>
+
+<p><strong>Action:</strong> Add a “resize path” to every service runbook: who approves expansion, how usage is monitored, and how data would be migrated if a smaller volume is needed later.</p>
+
+<h3 id="5-automate-guardrails-not-just-one-time-cleanup">5. Automate guardrails, not just one-time cleanup</h3>
+
+<p>A one-time audit helps, but guardrails keep waste from returning. Use quotas, approval workflows, and naming conventions to make storage requests visible before they become bills. Consider scheduled reports that flag unattached volumes, unusually large claims, or namespaces that exceed expected patterns.</p>
+
+<p>Automation should support human judgment. Engineers need room to handle real growth, while the business needs a way to challenge defaults that no longer fit. The right balance is a lightweight review process for exceptions, not a blanket freeze on storage.</p>
+
+<p><strong>Action:</strong> Make storage review part of deployment and quarterly operations checks, alongside security and reliability reviews.</p>
+
+<h2 id="tradeoffs-to-expect">Tradeoffs to expect</h2>
+
+<p>Right-sizing involves real compromises:</p>
+
+<ul>
+  <li><strong>Performance versus cost:</strong> Faster storage classes can improve responsiveness but may cost more. Paying for them makes sense when latency affects revenue or critical operations, not as a default.</li>
+  <li><strong>Headroom versus waste:</strong> Extra capacity reduces the chance of running out of space, but too much headroom hides poor forecasting.</li>
+  <li><strong>Safety versus speed:</strong> Retaining volumes after release can prevent data loss, yet it creates cleanup work and lingering spend. Automatic deletion reduces clutter but demands reliable backup and restore practices.</li>
+  <li><strong>Flexibility versus effort:</strong> Expanding volumes can be straightforward on supported systems, while shrinking often requires migration work. Teams must weigh the cost of migration against ongoing overprovisioning.</li>
+</ul>
+
+<p>The best decision is rarely the smallest number. It is the smallest defensible number with a clear plan for change.</p>
+
+<h2 id="security-and-compliance-considerations">Security and compliance considerations</h2>
+
+<p>Storage decisions are also data-governance decisions. Before deleting or resizing anything, confirm what the volume contains, whether it is subject to retention requirements, and how backups are handled. A volume that looks unused may still hold logs, customer uploads, or database snapshots needed for recovery or audit.</p>
+
+<p>Apply least-privilege access to storage operations. The ability to delete PVCs, modify StorageClasses, or change reclaim policies should be limited to trusted roles. Encrypt sensitive data at rest where your storage platform supports it, and make sure encryption and key management responsibilities are understood by both engineering and leadership.</p>
+
+<p>When using <code class="language-plaintext highlighter-rouge">Retain</code> policies for safety, pair them with a documented disposal process. Retained volumes should move through a controlled lifecycle: identify, back up if needed, verify, then delete. This reduces the chance of keeping sensitive data longer than intended.</p>
+
+<h2 id="cost-decisions-to-make-this-quarter">Cost decisions to make this quarter</h2>
+
+<p>If you want momentum, focus on a few decisions that produce clarity fast:</p>
+
+<ol>
+  <li><strong>Set ownership rules.</strong> No persistent volume without a named owner and purpose.</li>
+  <li><strong>Define default tiers.</strong> Approve one standard storage class for most workloads and require justification for premium tiers.</li>
+  <li><strong>Review reclaim behavior.</strong> Decide which systems need <code class="language-plaintext highlighter-rouge">Retain</code> and which can safely use automated cleanup.</li>
+  <li><strong>Track exceptions.</strong> When a team requests extra capacity, record why and when it will be revisited.</li>
+  <li><strong>Schedule a recurring review.</strong> A monthly or quarterly check prevents old decisions from becoming permanent waste.</li>
+</ol>
+
+<p>These decisions are small, but they create a management rhythm. That rhythm is what turns Kubernetes storage from an invisible expense into a controlled part of your operating model.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<h3 id="how-often-should-a-business-review-persistent-volume-sizing">How often should a business review persistent volume sizing?</h3>
+
+<p>A regular quarterly review works well for most teams, with lighter monthly checks for fast-growing systems. The right cadence depends on how often you deploy, how quickly data grows, and how much storage spend matters to your margin.</p>
+
+<h3 id="is-it-safe-to-reduce-volume-sizes-aggressively">Is it safe to reduce volume sizes aggressively?</h3>
+
+<p>Aggressive cuts are risky when you do not understand growth patterns or recovery needs. A safer approach is to right-size based on observed usage, keep reasonable headroom, and confirm that backups and restore procedures work before making reductions.</p>
+
+<h3 id="what-is-the-biggest-hidden-cost-in-kubernetes-storage">What is the biggest hidden cost in Kubernetes storage?</h3>
+
+<p>The biggest hidden cost is often not the price per gigabyte. It is the combination of unused provisioned capacity, orphaned volumes left behind after workload changes, and premium storage classes used where they are not needed.</p>
+
+<h3 id="who-should-own-storage-decisions-finance-or-engineering">Who should own storage decisions: finance or engineering?</h3>
+
+<p>Both. Engineering understands workload behavior and technical constraints, while business leadership sets spending expectations and risk tolerance. Shared ownership works best when requests, exceptions, and approvals are documented.</p>
+
+<h3 id="do-we-need-complex-tooling-to-start">Do we need complex tooling to start?</h3>
+
+<p>No. You can begin with Kubernetes-native visibility, clear ownership rules, and a review routine. Better tooling can help later, but process discipline usually delivers the first meaningful improvements.</p>
+
+<p>Right-sizing persistent volumes is a practical way to connect DevOps execution with financial discipline. If you want help building a storage review process that fits your team and your growth plans, talk with Kubeify at <a href="https://kubeify.com/contact">https://kubeify.com/contact</a>.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

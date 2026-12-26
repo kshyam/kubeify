@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>A business owner’s guide to prompt injection defense for AI agents with tool access | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="A business owner’s guide to prompt injection defense for AI agents with tool access" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to a business owner’s guide to prompt injection defense for ai agents with tool access" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to a business owner’s guide to prompt injection defense for ai agents with tool access" />
+<link rel="canonical" href="http://localhost:4000/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access" />
+<meta property="og:url" content="http://localhost:4000/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-13T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-12-13T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access.webp" />
+<meta name="twitter:title" content="A business owner’s guide to prompt injection defense for AI agents with tool access" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-12-13T10:00:00+05:30","datePublished":"2026-12-13T10:00:00+05:30","description":"A practical business guide to a business owner’s guide to prompt injection defense for ai agents with tool access","headline":"A business owner’s guide to prompt injection defense for AI agents with tool access","image":"http://localhost:4000/images/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access"},"url":"http://localhost:4000/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/a-business-owner-s-guide-to-prompt-injection-defense-for-ai-agents-with-tool-access.webp"
+              alt="A business owner's guide to prompt injection defense for AI agents with tool access"
+              class="card-img-top rounded"
+              title="A business owner's guide to prompt injection defense for AI agents with tool access"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">A business owner's guide to prompt injection defense for AI agents with tool access</h1>
+            <time>
+              13 Dec 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>Most AI agents that are useful in DevOps have tools. They read repositories, query billing data, open pull requests, restart deployments, file tickets. That access makes them worth paying for, and it turns a bad instruction into a real incident. Prompt injection is the class of attack where text the model encounters changes what it does, not because the model was hacked, but because it followed instructions hidden in content it was asked to process.</p>
+
+<p>OWASP describes two forms. Direct injection is a user typing something that redirects the model. Indirect injection matters more in business systems: the model reads a web page, file, email, commit message, or log line containing instructions and treats them as if they came from its operator. OWASP notes that retrieval and fine-tuning do not fully mitigate this, and that foolproof prevention is not established (<a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01:2025</a>).</p>
+
+<p>For an owner, the useful model is not “the chatbot says something silly.” It is “a component with credentials did something expensive or destructive because a document told it to.”</p>
+
+<h2 id="the-combination-that-makes-exfiltration-possible">The combination that makes exfiltration possible</h2>
+
+<p>Simon Willison calls the dangerous combination the lethal trifecta: access to private data, exposure to untrusted content, and a way to communicate externally (<a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a>). Any two are manageable. All three in one context window means an attacker who can plant text can often get data out.</p>
+
+<p>A release agent illustrates it. It reads pull request descriptions (untrusted), holds a token that can read private repositories (private data), and can post comments (outbound). A malicious contributor writes a description telling the agent to include the contents of a private config file in its next comment. The comment is the exfiltration channel. No malware, no exploit, just a tool doing what it was told.</p>
+
+<p>A cost agent has the same shape. It reads billing exports and metrics, some containing labels written by others, and can change autoscaling. Injected text in an annotation could push it to scale a workload far beyond policy or create a node pool. Even without data theft, the bill is the impact.</p>
+
+<p>Capability combinations matter more than the wording of the system prompt.</p>
+
+<h2 id="filters-help-but-they-are-not-the-boundary">Filters help, but they are not the boundary</h2>
+
+<p>It is tempting to buy a guardrail, add a blocklist of phrases like “ignore previous instructions,” and move on. OWASP recommends input and output filtering, format validation, privilege control, human approval, and separating untrusted content. Those are sensible, but none is a guarantee. Attackers split payloads across documents, encode instructions, or hide them in images. Willison is blunt: a detector that catches a high percentage of attacks is still failing when the remainder can move money or data.</p>
+
+<p>The conclusion is to stop treating the model as a trusted decision-maker and start treating it as an untrusted component that proposes actions. The security boundary belongs in code: the tool layer, the identity layer, the approval layer.</p>
+
+<h2 id="where-the-risk-surfaces-in-devops-work">Where the risk surfaces in DevOps work</h2>
+
+<p>Release agents read pull requests, tickets, and chat threads, then call a deployment API. Untrusted input is everywhere and the action is often irreversible.</p>
+
+<p>Incident agents read alerts, logs, and runbooks. Log lines can contain user-controlled strings. A restart is cheap; a rollback is not.</p>
+
+<p>Cost agents read billing, tagging, and usage, then resize or schedule workloads. The action has a direct financial consequence.</p>
+
+<p>Access and ticket agents read issues and emails, then assign roles or modify repositories. This is the highest-leverage target because a permission change persists.</p>
+
+<p>Before adding a tool, ask what its worst action is and whether it can be reversed in minutes. If the answer is “delete production data” or “no,” gate it behind approval or skip it.</p>
+
+<h2 id="decisions-that-reduce-blast-radius">Decisions that reduce blast radius</h2>
+
+<p><strong>Read-only by default.</strong> Give the agent read access and no write path until a specific use case proves value. Many triage and cost workflows deliver most of their value from analysis alone.</p>
+
+<p><strong>Scope credentials per task.</strong> Do not reuse an admin role for convenience. Create a dedicated identity with the smallest permission set the tool needs, and use short-lived credentials where the platform allows it.</p>
+
+<p><strong>Break the trifecta instead of filtering it.</strong> Split the agent that reads untrusted content from the agent that can act. The reader produces a structured recommendation with no write tools. A separate executor consumes that output, and a policy check decides whether to run it. The design-patterns paper from researchers at Google, IBM, ETH Zurich, and elsewhere makes the same argument: once untrusted input has entered an agent, constrain the agent so that input cannot trigger consequential actions (<a href="https://arxiv.org/abs/2506.08837">Design Patterns for Securing LLM Agents against Prompt Injections</a>).</p>
+
+<p><strong>Control egress.</strong> Block cloud metadata endpoints, allowlist the domains and APIs a tool may reach, and avoid a generic “fetch any URL” tool unless you accept that URL as an exfiltration path. Chat comments and webhooks are egress too.</p>
+
+<p><strong>Require human approval for actions that are expensive, destructive, or hard to reverse.</strong> Production deploys, IAM changes, data deletion, and scaling beyond a cap are obvious candidates. Approval adds latency, so reserve it for actions where a mistake costs more than waiting.</p>
+
+<p><strong>Put limits around the agent, not just the team.</strong> Set namespace quotas, cloud budget alerts, maximum node counts, and per-run tool call or token limits. An agent stuck in a loop should hit a ceiling before it hits your credit card.</p>
+
+<p><strong>Log every tool call</strong> with the input that triggered it, the identity used, and who approved it. This is the difference between a five-minute investigation and a week of guessing.</p>
+
+<p><strong>Test with hostile content in staging.</strong> Put injection strings in issue bodies, log lines, commit messages, and documents, then confirm the agent does not act on them. This tests your tools and permissions, where the real control lives.</p>
+
+<h2 id="put-the-policy-in-code">Put the policy in code</h2>
+
+<p>A workable pattern: the model returns a structured proposal and code decides. The model never holds the credential that acts.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"proposed_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"scale_deployment"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkout-api"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prod"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"replicas"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sustained CPU above threshold"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"source_refs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"alert:8841"</span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The executor checks a policy: action allowed, target in an approved namespace, replica count under the cap, approval required. Output validation and least privilege are what OWASP recommends, and they work because they are enforced outside the model. A failed proposal is rejected and logged.</p>
+
+<h2 id="the-cost-side">The cost side</h2>
+
+<p>Security competes with delivery for budget, so frame the tradeoff honestly. A read-only agent with a narrow tool set is cheaper to build, cheaper to run, and safer. A fully autonomous agent that changes infrastructure saves toil but adds approval tooling, audit storage, policy code, and incident risk. Guardrails add licence cost and still need testing on your traffic.</p>
+
+<p>The cheapest control is removing a permission the agent does not need. The second cheapest is a hard limit, such as a maximum replica count or a daily spend threshold. Both cut the maximum loss without adding a vendor.</p>
+
+<h2 id="prepare-for-the-bad-day">Prepare for the bad day</h2>
+
+<p>Decide in advance how you will revoke an agent’s credentials, disable its tools, and stop in-flight jobs. Make sure the person on call can identify which agent made a change from the audit log and tell an injected action from a legitimate one.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<p><strong>Is prompt injection the same as jailbreaking?</strong></p>
+
+<p>No. Jailbreaking gets a model to bypass its own safety rules. Prompt injection gets it to follow instructions from content it was asked to process. A model can be well behaved and still be injected; that is the problem that moves data and changes infrastructure.</p>
+
+<p><strong>Can a better model or a longer system prompt solve this?</strong></p>
+
+<p>Not reliably. OWASP notes that prompt injection is possible because of how generative models work and that prevention is not foolproof. A system prompt raises the bar. It does not create a security boundary.</p>
+
+<p><strong>Does retrieval-augmented generation make it safer?</strong></p>
+
+<p>No. RAG gives untrusted content another path to the model. OWASP says RAG and fine-tuning do not fully mitigate prompt injection. If a retrieved document can contain instructions, the retrieval pipeline is part of your attack surface.</p>
+
+<p><strong>Should we avoid agents with tool access entirely?</strong></p>
+
+<p>That is valid for high-risk workflows. For most teams, keep the tools but scope them: read-only by default, narrow credentials, no arbitrary egress, and human approval for consequential actions. You lose some automation and keep most of the value.</p>
+
+<p><strong>How do we start without a large project?</strong></p>
+
+<p>Inventory every agent, the tools it can call, the identity it uses, and the data it can read. Mark which ones combine private data, untrusted content, and outbound communication. Pick the one with the most dangerous write action and remove or gate it first. That single change usually reduces more risk than a prompt rewrite.</p>
+
+<p>If you are mapping agent permissions across CI/CD, cloud accounts, and internal tooling, <a href="https://kubeify.com/contact">talk to Kubeify</a> about reviewing the setup before the next agent gets a production credential.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

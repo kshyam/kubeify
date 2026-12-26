@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Protecting Customer Data in AI Agent Workflows on Kubernetes | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Protecting Customer Data in AI Agent Workflows on Kubernetes" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to protecting customer data in ai agent workflows on kubernetes" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to protecting customer data in ai agent workflows on kubernetes" />
+<link rel="canonical" href="http://localhost:4000/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes" />
+<meta property="og:url" content="http://localhost:4000/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-15T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-11-15T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes.webp" />
+<meta name="twitter:title" content="Protecting Customer Data in AI Agent Workflows on Kubernetes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-11-15T10:00:00+05:30","datePublished":"2026-11-15T10:00:00+05:30","description":"A practical business guide to protecting customer data in ai agent workflows on kubernetes","headline":"Protecting Customer Data in AI Agent Workflows on Kubernetes","image":"http://localhost:4000/images/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes"},"url":"http://localhost:4000/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/protecting-customer-data-in-ai-agent-workflows-on-kubernetes.webp"
+              alt="Protecting Customer Data in AI Agent Workflows on Kubernetes"
+              class="card-img-top rounded"
+              title="Protecting Customer Data in AI Agent Workflows on Kubernetes"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">Protecting Customer Data in AI Agent Workflows on Kubernetes</h1>
+            <time>
+              15 Nov 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>Customer data moves through places most teams never modeled. A support agent pulls a ticket, sends it to a model, calls internal APIs, and stores the trace. The ticket may contain an address or account number. The model call may leave your network. The trace may land in a logging system with different access rules. Kubernetes is one part of that path, but it is where you enforce boundaries, rotate credentials, and prove who touched what.</p>
+
+<p>The goal is not to bolt on a security product. It is to decide where data lives, who can reach it, and how long it stays. Those decisions affect security questionnaires, deletion commitments, and your cloud bill.</p>
+
+<h2 id="start-with-a-data-flow-map-not-a-tool">Start with a data-flow map, not a tool</h2>
+
+<p>Before policies, list every hop in each workflow: ingress, agent runtime, retrieval store, tool APIs, model provider, cache, logs, traces, and backups. For each, record the data class, who can read it, retention, encryption, region, and deletion method.</p>
+
+<p>The exercise can surface two or three problems a checklist would miss: prompts copied into a debug bucket, a vector index without a tenant filter, a shared API key used by six services. Let those findings set priorities. The map also supports sales conversations and audits.</p>
+
+<p>Kubernetes gives you controls at several layers. None is sufficient alone. The useful question is which layer still enforces a decision when application code has a bug.</p>
+
+<h2 id="treat-secrets-as-references-not-vaults">Treat Secrets as references, not vaults</h2>
+
+<p>A Kubernetes Secret is a convenient way to inject configuration, not a secure vault. By default, Secret data is stored unencrypted in etcd, and base64 encoding is not encryption. Anyone who can read the object through the API can read the value, as the <a href="https://kubernetes.io/docs/concepts/configuration/secret/">Secret documentation</a> explains.</p>
+
+<p>Enable <a href="https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/">encryption at rest</a> with a KMS provider so etcd and its backups are protected. Keep high-value credentials out of Secrets: workload identity can issue short-lived cloud credentials, and an external secret manager can sync only what a workload needs. Scope that controller to one namespace at a time.</p>
+
+<p>Turn off automatic service account token mounting for pods that do not call the Kubernetes API. If a pod needs access, use a dedicated ServiceAccount and a narrow Role; the default ServiceAccount is shared by pods that do not specify one. KMS encryption adds key-management cost and a service dependency; budget for it.</p>
+
+<h2 id="give-agents-and-tools-separate-identities">Give agents and tools separate identities</h2>
+
+<p>An agent often needs to read customer records, write tickets, and call a payment API. One broad credential is easier to build and harder to defend. Split tools into separate services with their own identities, and let the agent call them through a narrow interface. If a tool reads one table, give it a role for that table.</p>
+
+<p>RBAC is the cluster-side half. A RoleBinding that grants get or list on Secrets is a data-access grant. Avoid cluster-admin, and check what a ServiceAccount can do with <code class="language-plaintext highlighter-rouge">kubectl auth can-i --list</code>. The <a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">RBAC documentation</a> explains why Secret read access is sensitive.</p>
+
+<p>Human approval is a control, not a UX detail. Tools that move money, delete data, change permissions, or send data outside the company should require approval or a hard limit. Prompt injection makes this concrete: untrusted content can redirect tool use. <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP’s LLM guidance</a> lists prompt injection as a leading risk; the durable mitigation is architectural. Limit what the agent can do, not just what it is told to do.</p>
+
+<h2 id="make-the-network-boundary-explicit">Make the network boundary explicit</h2>
+
+<p>Default-deny NetworkPolicy is one of the highest-value controls in a multi-tenant agent platform. Once a pod is selected for a direction, traffic is denied unless a rule allows it; policies are additive. The <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">NetworkPolicy documentation</a> explains the model. Enforcement depends on the CNI plugin; a policy nothing enforces is documentation, not control. Test it with a connection that should fail.</p>
+
+<p>Start by denying ingress and egress in the agent namespace, then allow DNS and specific destinations.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">networking.k8s.io/v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">NetworkPolicy</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">default-deny</span>
+  <span class="na">namespace</span><span class="pi">:</span> <span class="s">agent</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">podSelector</span><span class="pi">:</span> <span class="pi">{}</span>
+  <span class="na">policyTypes</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">Ingress</span>
+    <span class="pi">-</span> <span class="s">Egress</span>
+<span class="nn">---</span>
+<span class="na">apiVersion</span><span class="pi">:</span> <span class="s">networking.k8s.io/v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">NetworkPolicy</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">allow-dns</span>
+  <span class="na">namespace</span><span class="pi">:</span> <span class="s">agent</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">podSelector</span><span class="pi">:</span> <span class="pi">{}</span>
+  <span class="na">policyTypes</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">Egress</span>
+  <span class="na">egress</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">to</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">namespaceSelector</span><span class="pi">:</span>
+            <span class="na">matchLabels</span><span class="pi">:</span>
+              <span class="na">kubernetes.io/metadata.name</span><span class="pi">:</span> <span class="s">kube-system</span>
+      <span class="na">ports</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">protocol</span><span class="pi">:</span> <span class="s">UDP</span>
+          <span class="na">port</span><span class="pi">:</span> <span class="m">53</span>
+        <span class="pi">-</span> <span class="na">protocol</span><span class="pi">:</span> <span class="s">TCP</span>
+          <span class="na">port</span><span class="pi">:</span> <span class="m">53</span>
+</code></pre></div></div>
+
+<p>NetworkPolicy works at Layers 3 and 4, so it cannot express “only this hostname” or “only this path.” For domain-level control, route traffic through a proxy or gateway. That adds latency and cost, but gives you one place to log and block destinations. For high-risk tenants, a separate cluster or VPC is stronger but more expensive.</p>
+
+<p>A service mesh can add mTLS, but it does not stop an authorized agent from sending data to an unauthorized destination. Treat mTLS as one layer, not a data-loss prevention system.</p>
+
+<h2 id="the-observability-layer-is-another-copy-of-your-data">The observability layer is another copy of your data</h2>
+
+<p>Agent systems are hard to debug without traces. The temptation is to record the full prompt, retrieved documents, tool arguments, and response. That creates a second copy of customer data, often with broader access and longer retention than the primary system. Decide what you need for debugging, what you need for audit, and what should never be recorded.</p>
+
+<p>Redact at the emitter, not in the dashboard. Drop sensitive fields before they leave the pod, or hash them with a key you control. Sample successful traces aggressively, keep full detail for errors, and time-box it. Set retention by data class and restrict who can query the backend; a read-only observability account can still cause a breach if the index holds everything.</p>
+
+<p>This is where cost and security meet. Trace storage grows with traffic, and retaining everything is expensive. Sampling and tiering reduce both risk and spend, at the cost of forensic detail.</p>
+
+<h2 id="put-model-providers-and-third-parties-in-the-map">Put model providers and third parties in the map</h2>
+
+<p>Sending a prompt to an external model API is a data transfer. Before you do it, answer four questions in writing: what data leaves, where it is processed, whether it is retained or used for training, and how deletion works. Get contract terms that match your promises; if you cannot, use a self-hosted model or remove the data before the call.</p>
+
+<p>Apply the same discipline to vector databases, caches, and evaluation tools. A retrieval index built from customer documents is customer data. Enforce tenant filters in the data layer, not only in the application query. If one index serves several customers, a missing filter becomes a cross-customer leak. Separate indexes per tenant cost more but shrink the blast radius of a query bug. Shared infrastructure with enforced row filters may suit smaller customers. Document the choice and test the filter.</p>
+
+<h2 id="deletion-is-a-workflow-not-a-button">Deletion is a workflow, not a button</h2>
+
+<p>A deletion request tests your data map. Remove the record from the primary store, retrieval index, caches, logs, traces, and backups within the promised window. Backups are easy to overlook: production deletion can succeed while snapshots retain the record. Define a maximum backup retention and a restore procedure that reapplies deletion records. If you cannot meet the commitment, change it before a customer finds the gap.</p>
+
+<p>Audit logs can record Secret reads if you configure an audit policy and ship logs somewhere durable. That costs money, but it separates investigation from guessing.</p>
+
+<h2 id="a-sequence-that-keeps-cost-visible">A sequence that keeps cost visible</h2>
+
+<ol>
+  <li>Map data flows and classify the data.</li>
+  <li>Replace long-lived credentials with short-lived identity and scoped secrets.</li>
+  <li>Enable Secret encryption and restrict Secret reads.</li>
+  <li>Apply default-deny NetworkPolicy and verify enforcement.</li>
+  <li>Split tools by permission and require approval for destructive actions.</li>
+  <li>Redact and sample telemetry, then set retention.</li>
+  <li>Write and test the deletion path, including backups.</li>
+  <li>Review spend: idle GPU nodes, oversized retention, unnecessary egress, and duplicate clusters.</li>
+</ol>
+
+<p>Controls nobody owns become shelfware, and cost cuts that remove a needed boundary are worse. Fund the highest-risk path and simplify the rest.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+
+<p><strong>Can we store model API keys in Kubernetes Secrets?</strong></p>
+
+<p>You can, but that is a starting point. Enable encryption at rest, restrict Secret reads, and prefer short-lived credentials or an external manager for high-value keys. Base64 encoding provides no protection.</p>
+
+<p><strong>Do NetworkPolicies stop an agent from sending data to the wrong place?</strong></p>
+
+<p>They filter at Layers 3 and 4, not by hostname. That blocks lateral movement and unexpected destinations. Add an egress proxy for domain rules and scoped tool permissions for application-level exfiltration.</p>
+
+<p><strong>Should we log full prompts and responses?</strong></p>
+
+<p>Only if you have a specific need and the access, retention, and region match your commitments. Full prompt logging creates a second copy of customer data. Redact before storage, sample successes, and keep detail briefly.</p>
+
+<p><strong>Is one namespace per customer enough isolation?</strong></p>
+
+<p>Sometimes. Namespaces plus RBAC, quotas, NetworkPolicies, and per-tenant filters can be a reasonable middle ground. Separate clusters reduce blast radius further and cost more. Choose based on data sensitivity and your tenant checks.</p>
+
+<p><strong>What should we fix first?</strong></p>
+
+<p>The credential path. Long-lived, broad keys are the first target. Then enable Secret encryption, restrict Secret reads, and add default-deny policies. Those changes cover several realistic failures without a large project.</p>
+
+<p>If you want a clearer view of the data paths, access model, and cost profile in your agent workflows, <a href="https://kubeify.com/contact">talk to Kubeify</a>. A short review can produce a plan that fits your customers and budget.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

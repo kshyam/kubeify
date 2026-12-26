@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>A Practical Incident Response Plan for AI Agents | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="A Practical Incident Response Plan for AI Agents" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to a practical incident response plan for ai agents" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to a practical incident response plan for ai agents" />
+<link rel="canonical" href="http://localhost:4000/blog/a-practical-incident-response-plan-for-ai-agents" />
+<meta property="og:url" content="http://localhost:4000/blog/a-practical-incident-response-plan-for-ai-agents" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/a-practical-incident-response-plan-for-ai-agents.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-11T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-11-11T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/a-practical-incident-response-plan-for-ai-agents.webp" />
+<meta name="twitter:title" content="A Practical Incident Response Plan for AI Agents" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-11-11T10:00:00+05:30","datePublished":"2026-11-11T10:00:00+05:30","description":"A practical business guide to a practical incident response plan for ai agents","headline":"A Practical Incident Response Plan for AI Agents","image":"http://localhost:4000/images/blog/a-practical-incident-response-plan-for-ai-agents.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/a-practical-incident-response-plan-for-ai-agents"},"url":"http://localhost:4000/blog/a-practical-incident-response-plan-for-ai-agents"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/a-practical-incident-response-plan-for-ai-agents.webp"
+              alt="A Practical Incident Response Plan for AI Agents"
+              class="card-img-top rounded"
+              title="A Practical Incident Response Plan for AI Agents"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">A Practical Incident Response Plan for AI Agents</h1>
+            <time>
+              11 Nov 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>The four candidate sources resolved. NIST SP 800-61 Rev. 2 is withdrawn (superseded by Rev. 3, April 2025), so I’ll cite Rev 3. OWASP’s 2025 LLM Top 10 and the NIST AI RMF pages are live and support the claims I’ll make. Now drafting the article and checking the prose word count.An AI agent with credentials is an operator, not a feature. If yours can query a production database, call a vendor API, and email customers, an incident is no longer only a question of uptime. The questions become what the agent did and how fast you can pull its access.</p>
+
+<p>Most teams running infrastructure already have an incident response plan for servers and accounts. Check whether yours says anything about agents. If it doesn’t, close that gap in advance, because closing it mid-incident is much harder.</p>
+
+<h2 id="why-agent-incidents-are-different">Why agent incidents are different</h2>
+
+<p>Conventional incidents come in two flavors: things that go down and things that get broken into. Agents add a third, where the system stays up, keeps working, and does the wrong thing with confidence. A hung process pages someone. An agent that quietly emails a refund promise to the wrong customers pages nobody, because nothing crashed.</p>
+
+<p>Three properties drive this. Agent behavior is probabilistic, so the same input can produce different actions on different runs. Agents have a wide action space, meaning every tool and API you wired in. And the inputs that steer them are often untrusted, since agents read whatever lands in a ticket queue or on a web page. The <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a> names these risks directly: prompt injection is first on its 2025 list, with excessive agency and unbounded consumption also on it.</p>
+
+<p>The business translation is blunt. An agent with write access to billing can do things a bug can’t: corrupt records, message real customers, and run up an API bill in minutes. Recovery isn’t restoring a service. It’s auditing every action the agent took, deciding which ones to undo, and explaining the rest to customers.</p>
+
+<h2 id="borrow-the-framework-then-adapt-it">Borrow the framework, then adapt it</h2>
+
+<p>You don’t need to invent a response process. NIST’s current incident response guidance, <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">SP 800-61 Revision 3</a> (published April 2025), folds incident response into cybersecurity risk management and covers preparing for incidents, detecting them, responding, and recovering. That skeleton holds for agents. What changes is what you prepare, what you detect, and what you contain.</p>
+
+<h2 id="preparation-shrink-the-blast-radius">Preparation: shrink the blast radius</h2>
+
+<p>Start with an inventory. List every agent you run and every credential it holds. For each, ask what the least privilege version looks like: a read-only replica instead of the primary database, a scoped API key instead of the main account, tokens that expire instead of tokens that live forever. Agents should never hold a shared admin credential, because you can’t revoke what everyone shares.</p>
+
+<p>Set hard limits next. A spend cap per run and per day. A maximum number of tool calls per task. A timeout on long reasoning chains. Unbounded consumption is a known failure mode, and a loop that calls a paid API all night produces a bill, not just an outage.</p>
+
+<p>Version everything that shapes behavior: prompts, tool definitions, model configuration. If a prompt change breaks the agent at 2 a.m., you roll it back the same way you roll back a deploy.</p>
+
+<p>Then log every tool call. The record needs a timestamp, the agent, the prompt version, the tool, the arguments, the result, and whether a human approved it:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-03-14T02:11:09Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support-triage"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"prompt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v14"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refund_customer"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"customer_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8841"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">49.0</span><span class="p">},</span><span class="w">
+  </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"approved_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diaz"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9f3c2e"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>That log line is what turns a mystery into an investigation. Storage costs less than the engineer-hours you’d spend reconstructing events by hand.</p>
+
+<p>Last, write the severity ladder before you need it. Decide in advance what counts as severe: an action on production data, a leak of customer information, spend past a threshold, a customer-facing message that went wrong. Severity decided during the incident gets decided badly.</p>
+
+<h2 id="detection-watch-behavior-not-just-errors">Detection: watch behavior, not just errors</h2>
+
+<p>Error rates tell you when an agent crashed. They tell you nothing when it’s confidently doing the wrong thing. So instrument behavior. Track tool-call volume and velocity, spend per hour, permission denials, calls to destinations the agent rarely touches, and how often humans override approval gates. A sudden jump in tool calls per minute is often the first honest signal that something is off, and you can turn it into an alert with the monitoring you already run.</p>
+
+<p>Log enough context to answer why, not just what. That means prompts and retrieved content, not only actions. Here’s the tradeoff: full prompts often contain customer data, so log them with redaction and a retention policy you actually enforce. Depth speeds investigations. Retention bounds the exposure.</p>
+
+<h2 id="containment-build-and-test-the-kill-switch">Containment: build and test the kill switch</h2>
+
+<p>The most valuable control here is an unambiguous way to stop an agent and revoke its credentials in minutes. Layers help: disable the deployment, revoke its tokens and OAuth grants, pause the queue feeding it, and fall back to human handling for whatever it was doing.</p>
+
+<p>The tradeoff is autonomy against control. Every approval gate adds latency and human labor, so gate by blast radius rather than gating everything. Read-only lookups run free. Writes to production, payments, and outbound messages wait for a person. That keeps the fast path fast where mistakes are cheap.</p>
+
+<p>And drill it. A kill switch nobody has tested is a hypothesis, not a control.</p>
+
+<h2 id="eradication-and-recovery">Eradication and recovery</h2>
+
+<p>Find the trigger before you restore autonomy: which prompt version, which tool change, which poisoned input. Rotate every credential the agent had, because you can’t verify what it read. Then bring it back in stages. Re-run your evaluation suite against the fix. Replay recorded traffic if you kept it. Run in shadow mode, where the agent proposes actions without executing them, then supervised, then autonomous.</p>
+
+<h2 id="post-incident">Post-incident</h2>
+
+<p>Run a blameless postmortem like you would for any outage, with two additions. Turn the incident into a regression test in your eval suite, and re-audit the agent’s permissions. An incident is a cheap source of evidence that an agent was over-privileged.</p>
+
+<p>This is also where governance connects. NIST’s <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a>, released in January 2023, organizes AI risk around four functions: govern, map, measure, manage. NIST followed it with a Generative AI Profile in July 2024 aimed at risks specific to generative AI. The useful idea is the loop. What an incident teaches you should change how you govern the agent, not just the prompt.</p>
+
+<h2 id="the-tradeoffs-in-plain-terms">The tradeoffs in plain terms</h2>
+
+<p>Autonomy versus control is the big one. Guardrails slow agents down and consume human attention, so price each gate against the damage the gated action can do, and reprice when the tool changes.</p>
+
+<p>Logging depth versus privacy is the second. More context makes investigations faster and exposure larger. Redaction and retention are how you buy a measure of both.</p>
+
+<p>Buy versus build is the third. If you’re running agents on a managed platform, check what it already gives you, since audit logging, spend caps, and permission scopes are common platform features. Self-hosting keeps everything in your environment and gives you full control, but you own every one of those controls yourself. Small teams usually do better starting from platform defaults and tightening over time.</p>
+
+<h2 id="what-it-costs">What it costs</h2>
+
+<p>The plan is mostly engineering time: permissions, caps, logging, alert thresholds, a runbook. Ongoing costs are log storage, monitoring, and the on-call attention that approval gates demand. The expensive version is the one you don’t have. It gets paid out in corrupted data and apology emails, with an API bill nobody budgeted for.</p>
+
+<h2 id="decisions-you-can-make-this-week">Decisions you can make this week</h2>
+
+<ol>
+  <li>Inventory every credential your agents hold.</li>
+  <li>Cut each one to least privilege.</li>
+  <li>Set spend caps and tool-call limits.</li>
+  <li>Log every tool call, with prompt versions.</li>
+  <li>Build the kill switch and test it end to end.</li>
+  <li>Write a one-page runbook and rehearse a tabletop exercise against it.</li>
+</ol>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+
+<p><strong>What counts as an AI agent incident?</strong> Any event where an agent took a wrong action, exposed data, or consumed resources abnormally. That includes prompt injection attempts and runaway loops, not just outages.</p>
+
+<p><strong>Do I need a separate incident response plan?</strong> No. Extend the plan you already have. The process is the same; what you add are agent-specific triggers, runbook entries, and containment steps.</p>
+
+<p><strong>How much logging is enough?</strong> Every tool call at minimum. Prompts and retrieved context where privacy allows, with redaction and a retention policy. The test is simple: if you can’t reconstruct an incident from your logs, you don’t have enough.</p>
+
+<p><strong>Can’t we just fix prompt injection?</strong> Not reliably today. Treat it as a containment problem. An agent that can only do limited damage survives injection when it succeeds. Least privilege is the defense that holds.</p>
+
+<p><strong>Who owns the plan?</strong> Name a person. Security and the team running the agents share the work, but a named owner keeps the plan from drifting.</p>
+
+<p><strong>How often should we rehearse?</strong> A quarterly tabletop is a reasonable floor, plus a drill whenever you give an agent a new tool.</p>
+
+<p>If you’re wiring agents into your infrastructure and want a second pair of eyes on the controls before something goes sideways, <a href="https://kubeify.com/contact">get in touch</a>.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>How to Scale AI Agent Workloads on Kubernetes Without Overspending | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How to Scale AI Agent Workloads on Kubernetes Without Overspending" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to how to scale ai agent workloads on kubernetes without overspending" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to how to scale ai agent workloads on kubernetes without overspending" />
+<link rel="canonical" href="http://localhost:4000/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending" />
+<meta property="og:url" content="http://localhost:4000/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-03T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-11-03T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending.webp" />
+<meta name="twitter:title" content="How to Scale AI Agent Workloads on Kubernetes Without Overspending" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-11-03T10:00:00+05:30","datePublished":"2026-11-03T10:00:00+05:30","description":"A practical business guide to how to scale ai agent workloads on kubernetes without overspending","headline":"How to Scale AI Agent Workloads on Kubernetes Without Overspending","image":"http://localhost:4000/images/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending"},"url":"http://localhost:4000/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/how-to-scale-ai-agent-workloads-on-kubernetes-without-overspending.webp"
+              alt="How to Scale AI Agent Workloads on Kubernetes Without Overspending"
+              class="card-img-top rounded"
+              title="How to Scale AI Agent Workloads on Kubernetes Without Overspending"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">How to Scale AI Agent Workloads on Kubernetes Without Overspending</h1>
+            <time>
+              03 Nov 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>Most teams adopt Kubernetes for AI agents for the same reason they adopted it for web services: it promises efficient use of hardware. With agents, that promise is harder to keep. A web request is short and predictable; an agent task can run for minutes, fan out into dozens of tool calls, wait on a model API, then spike a CPU while it parses a document. If you size and scale that workload like a web app, you either reserve capacity you never use or lose work to throttling and eviction. Both outcomes show up on the invoice.</p>
+
+<p>The goal is not to run the cheapest cluster. It is to keep the cost per completed task low while preserving the latency your users expect and the isolation your security model requires. Those three goals pull against each other, and the useful decisions are the ones that name the tradeoff explicitly.</p>
+
+<h2 id="where-agent-costs-actually-come-from">Where agent costs actually come from</h2>
+
+<p>It helps to separate four buckets: compute you reserve, model and API usage, storage and network egress, and engineering time. Kubernetes directly controls the first and third. It influences the second through timeouts, retries, and queueing. The fourth is usually the budget line nobody tracks.</p>
+
+<p>Within compute, the main waste is the gap between requested and used resources. In Kubernetes, a container’s <code class="language-plaintext highlighter-rouge">requests</code> determine where it can be scheduled, and its <code class="language-plaintext highlighter-rouge">limits</code> determine what it is allowed to consume. Requests are a reservation: a node will not overcommit them, even if the pod sits idle. An agent deployment with a generous CPU request on every replica can hold most of a node’s capacity while doing very little. The <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes documentation on managing resources for containers</a> explains the distinction and the consequences of getting it wrong.</p>
+
+<p>There is a second, less obvious cost: failed work. An agent that gets OOM-killed halfway through a multi-step task has already spent model tokens and tool calls. If it restarts from the beginning, you pay twice. Tight memory limits with no checkpointing are a false economy; generous memory with no visibility into leaks is a different one.</p>
+
+<h2 id="right-size-before-you-autoscale">Right-size before you autoscale</h2>
+
+<p>Autoscaling amplifies whatever shape you give it. If requests are three times actual usage, adding replicas multiplies the overprovisioning. Measure CPU and memory over a full week, including the p95, not just the average. Set requests near the p95 of steady-state usage, then decide limits deliberately.</p>
+
+<p>For latency-sensitive agent services, CPU limits are often counterproductive because throttling adds tail latency exactly when the queue is building. One option is to set CPU requests without a hard CPU limit and rely on namespace quotas to bound the blast radius. That is a reasonable tradeoff if you accept noisier neighbors. For memory, a limit close to observed peak catches leaks early, provided the process can restart cleanly.</p>
+
+<p>A short example:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">resources</span><span class="pi">:</span>
+  <span class="na">requests</span><span class="pi">:</span>
+    <span class="na">cpu</span><span class="pi">:</span> <span class="s2">"</span><span class="s">500m"</span>
+    <span class="na">memory</span><span class="pi">:</span> <span class="s2">"</span><span class="s">1Gi"</span>
+  <span class="na">limits</span><span class="pi">:</span>
+    <span class="na">memory</span><span class="pi">:</span> <span class="s2">"</span><span class="s">2Gi"</span>
+</code></pre></div></div>
+
+<h2 id="autoscale-on-the-signal-that-reflects-work">Autoscale on the signal that reflects work</h2>
+
+<p>The Horizontal Pod Autoscaler can scale on CPU, memory, or custom and external metrics. For agents, CPU is usually the wrong signal because much of the wall-clock time is spent waiting on a model provider or a tool. Scale on queue depth, in-flight tasks per replica, or request concurrency instead. The <a href="https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/">HPA documentation</a> covers the algorithm and the behavior knobs, including stabilization windows that prevent rapid flapping.</p>
+
+<p>Flapping is a cost problem, not just an operational annoyance. Aggressive scale-down saves money in steady state but causes cold starts; aggressive scale-up avoids latency but holds capacity during short bursts. A five-minute scale-down window is a reasonable starting point, but interactive products may need longer.</p>
+
+<p>Two practical constraints matter more than the metric choice. First, HPA cannot schedule pods that do not fit; if requests are too large, extra replicas stay pending. Second, scale-to-zero sounds attractive for batch agents, but restarting a pod that pulls a multi-gigabyte image and loads a model can take minutes. Keep a warm floor for interactive traffic and allow zero only for workloads where a delayed start is acceptable. The <a href="https://kubernetes.io/docs/concepts/cluster-administration/cluster-autoscaling/">cluster autoscaler documentation</a> describes how node provisioning interacts with pending pods, including the use of low-priority placeholder pods to keep headroom ready.</p>
+
+<h2 id="buy-cheaper-capacity-where-the-work-allows-it">Buy cheaper capacity where the work allows it</h2>
+
+<p>Spot or preemptible nodes can cut compute cost substantially for batch agent runs, evaluation jobs, and sandboxed tool execution. They are a poor fit for stateful session coordinators and anything with a hard latency SLO. The decision is per workload, not per cluster.</p>
+
+<p>Using interruptible capacity well requires engineering: graceful termination, checkpointing, and idempotent steps. PodDisruptionBudgets limit how many replicas can be evicted at once, and the <a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/">disruptions documentation</a> explains voluntary versus involuntary disruption. Design the agent loop so a task can resume from the last completed step rather than restarting from scratch. If your agent cannot checkpoint, spot savings are likely to be eaten by repeated model calls.</p>
+
+<h2 id="treat-gpus-as-a-separate-pool">Treat GPUs as a separate pool</h2>
+
+<p>GPU nodes are expensive and easy to strand. Agent workloads often alternate between GPU inference and CPU-bound orchestration, so a pod that holds a whole GPU may use it in short bursts. Options include dedicated GPU node pools, time-slicing, and hardware partitioning where the driver supports it. Kubernetes exposes these devices through the <a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/">device plugin framework</a>.</p>
+
+<p>Sharing improves utilization but weakens isolation: memory is less predictable and one workload can affect another’s latency. Dedicated GPUs are simpler to reason about and easier to bill internally. A workable split is dedicated capacity for interactive agents and shared capacity for offline batch jobs, with separate node pools and taints so the scheduler does not mix them.</p>
+
+<h2 id="security-is-part-of-the-cost-model">Security is part of the cost model</h2>
+
+<p>Agent platforms execute code and call tools with credentials. That makes them a high-value target, and a single incident can cost more than a year of infrastructure savings. A compromised pod can exfiltrate data, abuse API keys, or run compute-heavy workloads that inflate the bill before anyone notices.</p>
+
+<p>Practical controls: run tool execution in sandboxed containers with read-only root filesystems, drop unnecessary capabilities, and apply seccomp or AppArmor profiles. Use default-deny network policies and allow only the egress endpoints the agent actually needs. Prefer short-lived workload identity over long-lived secrets stored in environment variables; the <a href="https://kubernetes.io/docs/concepts/security/secrets-good-practices/">secrets good practices guide</a> covers the limits of Kubernetes Secrets and why encryption at rest and external secret stores matter.</p>
+
+<p>The tradeoff is friction. Strict egress rules break tools that call unpredictable endpoints, and sandboxing complicates debugging. Budget for an allowlist process rather than disabling controls when a tool fails.</p>
+
+<h2 id="make-cost-visible-per-team-and-per-task">Make cost visible per team and per task</h2>
+
+<p>Optimization stalls when nobody owns the number. Label namespaces and workloads by team, environment, and agent, then report cost per completed task rather than cost per cluster. Include model tokens alongside compute seconds; otherwise a cheap cluster running an expensive retry loop looks efficient.</p>
+
+<p>Decide whether you want showback (visibility) or chargeback (internal billing). Showback is easier to start and usually enough to change behavior. Add namespace quotas and budget alerts so a runaway job is capped rather than discovered at month end.</p>
+
+<h2 id="a-sequence-that-works">A sequence that works</h2>
+
+<p>Instrument usage before changing anything. Right-size requests and limits from observed data. Replace CPU-based autoscaling with a work-based signal. Split node pools by interruption tolerance and hardware type. Add security guardrails and per-team budgets. Then revisit monthly, because agent traffic patterns change as prompts and tools change.</p>
+
+<p>None of these steps requires a large platform team, but each requires someone to own the decision. That ownership is the difference between a cluster that scales and a cluster that merely grows.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+
+<p><strong>Do we need GPUs to run agents on Kubernetes?</strong> No. Agents can call hosted model APIs and need only CPU for orchestration, retrieval, and tool execution. GPUs matter when you self-host models or run local inference, and they change the sizing and isolation decisions.</p>
+
+<p><strong>Can we use spot instances in production?</strong> Yes, for workloads that can tolerate interruption and resume from a checkpoint. Keep latency-critical and stateful components on on-demand capacity, and use disruption budgets to limit simultaneous evictions.</p>
+
+<p><strong>Should we use HPA or KEDA?</strong> HPA is built in and works well with resource or custom metrics. KEDA adds event-driven sources and scale-to-zero, which helps queue-based batch agents. They can run together: KEDA for queue consumers, HPA for services.</p>
+
+<p><strong>What is the fastest way to reduce spend?</strong> Right-size requests, delete idle development namespaces, and cap retries. These usually beat switching providers or re-architecting.</p>
+
+<p><strong>Is serverless Kubernetes cheaper?</strong> It depends on burstiness and cold-start tolerance. You pay a premium per request but avoid paying for idle nodes. Batch workloads with long idle gaps often benefit; steady interactive traffic often does not.</p>
+
+<p><strong>How do we isolate multiple customers on one cluster?</strong> Combine namespaces, resource quotas, network policies, and sandboxed execution. For stronger isolation, separate node pools or clusters per tenant.</p>
+
+<p>If you want a second opinion on your current setup, <a href="https://kubeify.com/contact">talk to Kubeify</a> about where the waste is and which changes are worth making first.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

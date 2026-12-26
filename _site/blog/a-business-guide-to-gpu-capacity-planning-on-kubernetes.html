@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>A Business Guide to GPU Capacity Planning on Kubernetes | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="A Business Guide to GPU Capacity Planning on Kubernetes" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to a business guide to gpu capacity planning on kubernetes" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to a business guide to gpu capacity planning on kubernetes" />
+<link rel="canonical" href="http://localhost:4000/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes" />
+<meta property="og:url" content="http://localhost:4000/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-16T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-11-16T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes.webp" />
+<meta name="twitter:title" content="A Business Guide to GPU Capacity Planning on Kubernetes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-11-16T10:00:00+05:30","datePublished":"2026-11-16T10:00:00+05:30","description":"A practical business guide to a business guide to gpu capacity planning on kubernetes","headline":"A Business Guide to GPU Capacity Planning on Kubernetes","image":"http://localhost:4000/images/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes"},"url":"http://localhost:4000/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/a-business-guide-to-gpu-capacity-planning-on-kubernetes.webp"
+              alt="A Business Guide to GPU Capacity Planning on Kubernetes"
+              class="card-img-top rounded"
+              title="A Business Guide to GPU Capacity Planning on Kubernetes"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">A Business Guide to GPU Capacity Planning on Kubernetes</h1>
+            <time>
+              16 Nov 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>Running GPU-accelerated workloads on Kubernetes can unlock faster model training, responsive inference, and new data-driven services. It can also create one of the most unpredictable cost centers in a modern platform. For business owners building DevOps capabilities, GPU capacity planning is not just a technical exercise. It is a way to align infrastructure spending with product goals, reduce waste, and keep delivery teams moving without surprise bottlenecks.</p>
+
+<h2 id="why-gpu-capacity-planning-matters">Why GPU Capacity Planning Matters</h2>
+
+<p>GPUs are expensive, specialized resources. Unlike general-purpose CPU capacity, GPU supply is often constrained, workloads can be spiky, and utilization can swing dramatically depending on how jobs are scheduled. Without a plan, organizations tend to drift toward one of two costly outcomes: overprovisioning “just in case,” which leaves hardware idle, or underprovisioning, which delays experiments, slows customer-facing features, and frustrates engineers.</p>
+
+<p>Effective capacity planning gives leadership clearer answers to practical questions: How much GPU capacity do we need this quarter? Which workloads deserve guaranteed access? Where can we tolerate queues or slower turnaround times? When should we invest in automation instead of manual coordination? The goal is not perfect prediction. The goal is a repeatable process for balancing speed, reliability, and cost.</p>
+
+<h2 id="how-kubernetes-schedules-gpu-resources">How Kubernetes Schedules GPU Resources</h2>
+
+<p>Kubernetes treats GPUs as extended resources that nodes advertise to the cluster, typically through a device plugin. Workloads request GPUs in their pod specifications, and the scheduler places pods on nodes that can satisfy those requests. The <a href="https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/">Kubernetes documentation on scheduling GPUs</a> explains how clusters expose GPU resources and how pods request them, while the <a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/">Kubernetes device plugins concept documentation</a> describes the mechanism that allows vendors to advertise specialized hardware to Kubernetes.</p>
+
+<p>From a planning perspective, a key detail is that Kubernetes schedules GPUs as discrete resources in many common configurations. If a pod requests one GPU, it may reserve the entire device even if the application uses only a fraction of its memory or compute. This behavior simplifies isolation but can reduce utilization. Understanding this scheduling model helps business and technical leaders evaluate when dedicated GPUs are justified and when sharing strategies are worth the added complexity.</p>
+
+<h2 id="start-with-workload-classification">Start with Workload Classification</h2>
+
+<p>Capacity planning works best when workloads are grouped by business priority and runtime characteristics:</p>
+
+<ul>
+  <li><strong>Latency-sensitive inference:</strong> Customer-facing or internal services that need predictable response times. These often require reserved capacity and careful headroom planning.</li>
+  <li><strong>Batch or training jobs:</strong> Work that can tolerate queues or interruptions may be scheduled more flexibly, improving utilization.</li>
+  <li><strong>Experimental workloads:</strong> Research and prototyping can benefit from quotas and time limits to prevent accidental overspending.</li>
+</ul>
+
+<p>For each category, define what “good” looks like: acceptable queue time, required availability, and tolerance for preemption. These service expectations drive technical decisions about node pools, autoscaling, and scheduling policies. Without them, teams risk treating every GPU request as equally urgent, which usually leads to inflated capacity.</p>
+
+<h2 id="practical-capacity-planning-steps">Practical Capacity Planning Steps</h2>
+
+<h3 id="1-measure-demand-before-buying-more">1. Measure demand before buying more</h3>
+<p>Collect data on requested GPUs, actual usage, queue times, and job completion patterns. Even basic visibility into which teams request GPUs, how long jobs run, and how often devices sit idle can reveal avoidable waste. Business impact comes from turning anecdotal complaints into evidence: you can distinguish a true capacity shortage from inefficient scheduling.</p>
+
+<h3 id="2-right-size-requests-and-enforce-quotas">2. Right-size requests and enforce quotas</h3>
+<p>Encourage teams to request only the GPUs they need and to separate development, staging, and production workloads. Kubernetes namespaces, resource quotas, and limit ranges can prevent a single project from consuming disproportionate capacity. The tradeoff is governance overhead: stricter controls improve fairness and predictability but may slow teams if approval processes are heavy.</p>
+
+<h3 id="3-design-node-pools-around-workload-types">3. Design node pools around workload types</h3>
+<p>Use dedicated node pools for distinct needs, such as inference and training. Taints, tolerations, and node selectors can keep critical services from competing with interruptible jobs. Dedicated pools improve predictability and isolation, but they can fragment capacity. Fragmentation means each pool needs its own buffer, which may increase total spend.</p>
+
+<h3 id="4-decide-how-much-elasticity-you-need">4. Decide how much elasticity you need</h3>
+<p>Cluster autoscaling can add or remove GPU nodes based on pending workloads. This can reduce idle costs for bursty demand, but scaling GPU nodes is not instantaneous. Image pulls, driver readiness, and hardware availability can introduce delays. For time-sensitive services, maintain a baseline of ready capacity and use autoscaling for overflow. For flexible batch work, deeper reliance on autoscaling may be acceptable.</p>
+
+<h3 id="5-evaluate-sharing-and-partitioning-options">5. Evaluate sharing and partitioning options</h3>
+<p>GPU sharing techniques, such as time-slicing or vendor-specific partitioning, can increase utilization when individual workloads do not need a full device. The benefit is better price-performance for smaller jobs. The tradeoffs include more complex configuration, harder troubleshooting, and potential performance variability. Sharing is often a strong fit for development and some inference scenarios, but it requires clear expectations about isolation and throughput.</p>
+
+<h2 id="cost-tradeoffs-and-actionable-decisions">Cost Tradeoffs and Actionable Decisions</h2>
+
+<p>GPU costs extend beyond the hourly price of a node. Consider the full operational picture:</p>
+
+<ul>
+  <li><strong>Idle capacity:</strong> Reserved but unused GPUs are a direct drain. Action: review utilization regularly and reclaim or reassign underused pools.</li>
+  <li><strong>Overcommitment risk:</strong> Packing too many workloads onto shared GPUs can degrade performance. Action: pilot sharing with noncritical workloads before applying it broadly.</li>
+  <li><strong>Reliability buffers:</strong> Keeping spare capacity improves availability but raises spend. Action: size buffers based on business impact, not habit.</li>
+  <li><strong>Operational complexity:</strong> Advanced scheduling, autoscaling, and observability require engineering time. Action: invest where savings or reliability gains clearly justify the effort.</li>
+</ul>
+
+<p>A useful decision framework is to rank workloads by revenue impact, customer impact, and deadline sensitivity. High-impact workloads may justify dedicated capacity and conservative headroom. Lower-impact workloads can be optimized for efficiency through queues, quotas, and interruptible infrastructure where appropriate.</p>
+
+<h2 id="security-and-governance-considerations">Security and Governance Considerations</h2>
+
+<p>GPU workloads often process sensitive data, proprietary models, or valuable intellectual property. Capacity planning should include security decisions, not treat them as an afterthought.</p>
+
+<ul>
+  <li><strong>Isolation boundaries:</strong> Understand the isolation properties of your chosen sharing approach. Stronger separation between tenants or teams may require dedicated nodes, stricter scheduling constraints, or separate clusters.</li>
+  <li><strong>Access control:</strong> Apply least-privilege principles with Kubernetes role-based access control so only authorized users can submit high-cost jobs or modify GPU node configurations.</li>
+  <li><strong>Image and driver hygiene:</strong> GPU workloads depend on drivers, runtimes, and container images. Standardize approved images, keep components updated, and control who can introduce new runtime dependencies.</li>
+  <li><strong>Data protection:</strong> Ensure that storage, network paths, and secrets management meet your organization’s security requirements. Capacity decisions that move workloads to different node pools or environments should preserve the same controls.</li>
+  <li><strong>Operational auditing:</strong> Track who launched GPU-intensive jobs and why. Auditability supports both security investigations and cost accountability.</li>
+</ul>
+
+<p>The tradeoff is that tighter controls can reduce flexibility. In practice, clear guardrails often lower total risk and prevent expensive mistakes, making them a business enabler rather than a blocker.</p>
+
+<h2 id="building-a-repeatable-planning-cadence">Building a Repeatable Planning Cadence</h2>
+
+<p>Treat GPU capacity planning as an ongoing operating rhythm. A lightweight monthly or quarterly review can align finance, product, and platform teams:</p>
+
+<ol>
+  <li><strong>Review demand:</strong> What workloads grew, shrank, or became more critical?</li>
+  <li><strong>Review performance:</strong> Where did queues, latency, or failed placements affect outcomes?</li>
+  <li><strong>Review efficiency:</strong> Which pools were consistently underused or oversubscribed?</li>
+  <li><strong>Adjust policies:</strong> Update quotas, node pool sizes, autoscaling limits, and sharing strategies.</li>
+  <li><strong>Document decisions:</strong> Record why capacity was added, reduced, or reallocated.</li>
+</ol>
+
+<p>This cadence helps organizations make incremental, defensible changes instead of reacting to emergencies with rushed procurement or blanket restrictions.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<h3 id="how-do-we-know-if-we-need-more-gpus-or-better-scheduling">How do we know if we need more GPUs or better scheduling?</h3>
+<p>Start by comparing requested capacity, actual utilization, and wait times. If GPUs are frequently idle while teams still report delays, the issue is often scheduling, quotas, or workload placement rather than raw supply. If devices are consistently busy and critical work queues for unacceptable periods, additional capacity or workload prioritization may be necessary.</p>
+
+<h3 id="should-every-team-get-dedicated-gpu-nodes">Should every team get dedicated GPU nodes?</h3>
+<p>Not always. Dedicated nodes improve predictability and isolation for high-priority workloads, but they can increase total cost through fragmentation. Shared pools with quotas can be more efficient for development or variable workloads, provided performance and security expectations are clearly defined.</p>
+
+<h3 id="is-autoscaling-enough-to-control-gpu-costs">Is autoscaling enough to control GPU costs?</h3>
+<p>Autoscaling helps, but it is not a complete solution. It does not fix oversized requests, poor workload placement, or missing governance. Autoscaling works best when paired with quotas, right-sizing practices, and a clear distinction between baseline and burst capacity.</p>
+
+<h3 id="what-is-the-biggest-mistake-in-gpu-capacity-planning">What is the biggest mistake in GPU capacity planning?</h3>
+<p>A common mistake is optimizing only for hardware procurement while ignoring scheduling policy, observability, and security boundaries. Sustainable cost control comes from combining infrastructure choices with operational discipline.</p>
+
+<h2 id="moving-from-guesswork-to-intentional-planning">Moving from Guesswork to Intentional Planning</h2>
+
+<p>GPU capacity planning on Kubernetes is ultimately about making deliberate tradeoffs. When you classify workloads, measure real demand, choose the right level of isolation, and revisit decisions regularly, you can support innovation without letting infrastructure costs spiral. If you want help assessing your current GPU usage and building a practical capacity plan for your Kubernetes environment, reach out to the Kubeify team at <a href="https://kubeify.com/contact">https://kubeify.com/contact</a>.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

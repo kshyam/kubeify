@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>How Business Owners Can Set Model Drift Alerts That Protect Revenue, Not Just Accuracy | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How Business Owners Can Set Model Drift Alerts That Protect Revenue, Not Just Accuracy" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to how business owners can set model drift alerts that protect revenue, not just accuracy" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to how business owners can set model drift alerts that protect revenue, not just accuracy" />
+<link rel="canonical" href="http://localhost:4000/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy" />
+<meta property="og:url" content="http://localhost:4000/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-30T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-11-30T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy.webp" />
+<meta name="twitter:title" content="How Business Owners Can Set Model Drift Alerts That Protect Revenue, Not Just Accuracy" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-11-30T10:00:00+05:30","datePublished":"2026-11-30T10:00:00+05:30","description":"A practical business guide to how business owners can set model drift alerts that protect revenue, not just accuracy","headline":"How Business Owners Can Set Model Drift Alerts That Protect Revenue, Not Just Accuracy","image":"http://localhost:4000/images/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy"},"url":"http://localhost:4000/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/how-business-owners-can-set-model-drift-alerts-that-protect-revenue-not-just-accuracy.webp"
+              alt="How Business Owners Can Set Model Drift Alerts That Protect Revenue, Not Just Accuracy"
+              class="card-img-top rounded"
+              title="How Business Owners Can Set Model Drift Alerts That Protect Revenue, Not Just Accuracy"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">How Business Owners Can Set Model Drift Alerts That Protect Revenue, Not Just Accuracy</h1>
+            <time>
+              30 Nov 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>Accuracy is a lagging indicator. By the time a holdout score drops, the bad decisions have happened. Watch what the model sees and decides today, before labels arrive. Every hour a bad model keeps serving is an hour of discounted quotes or rejected good customers. An alert is worth building only if someone can act inside that hour.</p>
+
+<h2 id="what-drift-costs">What drift costs</h2>
+
+<p>A model can pass its accuracy check and still hurt the business. A ranking model trained on last quarter’s catalogue may see valid inputs and reasonable scores while pushing low-margin items to the top. The holdout score does not move, but revenue softens.</p>
+
+<p>Accuracy answers how the model did on a fixed slice of history. Your business asks how it is doing on today’s traffic, where the value of a correct decision varies. A false negative on a high-value account costs more than ten on low-value ones.</p>
+
+<p>Drift monitoring buys earlier notice. It does not prove the model is wrong. It says the world has moved away from the one it was fitted to, and the cost of being wrong is climbing.</p>
+
+<h2 id="start-with-the-money-signal">Start with the money signal</h2>
+
+<p>Before choosing a statistical test, write down the decision the model makes and what a bad version costs. Then instrument an outcome you can observe without ground truth.</p>
+
+<p>For a pricing model, the share of quotes below a floor finance set. For fraud, the manual-review rate. These proxies are imperfect, but they sit closer to revenue than a loss curve.</p>
+
+<p>Give the signal a budget: how much badness you can absorb before intervening. Google’s SRE workbook shows how to turn a budget into alerts with good precision in its chapter on <a href="https://sre.google/workbook/alerting-on-slos/">alerting on SLOs</a>. Borrow the multiwindow, multi-burn-rate pattern. A drift signal that fires on every wobble gets ignored within a fortnight.</p>
+
+<h2 id="instrument-the-serving-path">Instrument the serving path</h2>
+
+<p>Drift lives in the request stream, so measure it where requests are served. Add light instrumentation to the inference endpoint and to the job computing your business proxy.</p>
+
+<p>Three things are enough. Count decisions with a model-version label. Record the distribution of output scores and a few input features that drive value. Do not log every column at first; it gets expensive and creates privacy work.</p>
+
+<p>Prometheus <a href="https://prometheus.io/docs/concepts/metric_types/#histogram">histograms</a> fit this. They count observations in buckets and keep a count and sum, so you can ask what fraction of scores fell below a boundary without storing each value. Native histograms are more efficient and higher resolution, though library support varies by language. Classic histograms work everywhere but force bucket boundaries up front. Choose boundaries around values that change a decision, not round numbers.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># Share of pricing scores in the lowest bucket, by model version
+sum(rate(model_score_bucket{le="0.4",model="pricing"}[10m]))
+  / sum(rate(model_score_count{model="pricing"}[10m]))
+</code></pre></div></div>
+
+<p>Keep the version label. Without it, an alert cannot tell you whether the world changed or someone deployed at 09:00.</p>
+
+<h2 id="choose-a-drift-measure-you-can-explain">Choose a drift measure you can explain</h2>
+
+<p>You do not need an exotic distance metric. Compare today’s bucket shares with a baseline you trust and alert when the difference persists. Population stability index is common because it is cheap to compute from buckets and yields a number a non-specialist can discuss.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>def psi(expected, actual):
+    result = 0.0
+    for e, a in zip(expected, actual):
+        e = max(e, 1e-9)
+        a = max(a, 1e-9)
+        result += (a - e) * math.log(a / e)
+    return result
+</code></pre></div></div>
+
+<p>Pass fractions that each sum to one, taken from the same buckets. The tradeoff is real: PSI flags change, not harm. A campaign can shift your input mix in a good way. Treat the alert as a prompt to check the business signal.</p>
+
+<p>Set thresholds from your own history. Replay months of traffic to see how often one would have fired. Pick a number that is quiet on normal days and catches shifts your team acted on. A threshold copied from a blog post is a guess with a citation.</p>
+
+<h2 id="alert-on-a-budget-not-a-wobble">Alert on a budget, not a wobble</h2>
+
+<p>Prometheus <a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/">alerting rules</a> give you two useful knobs. <code class="language-plaintext highlighter-rouge">for</code> delays firing until a condition holds. <code class="language-plaintext highlighter-rouge">keep_firing_for</code> keeps an alert active briefly after it clears, which the docs describe as a guard against flapping and false resolutions. Use them, but they are not a strategy.</p>
+
+<p>Better is the SRE workbook’s pattern: pair a long window with a short one, so the alert fires only while budget is still being consumed. Its starting point for a 99.9% target pages at 2% consumed in an hour with a five-minute confirmation, at 5% in six hours with a 30-minute window, and tickets at 10% in three days.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>- alert: RevenueDecisionBurnHigh
+  expr: |
+    (
+      job:bad_decision_ratio:rate1h{model="pricing"} &gt; (14.4 * 0.001)
+      and
+      job:bad_decision_ratio:rate5m{model="pricing"} &gt; (14.4 * 0.001)
+    )
+    or
+    (
+      job:bad_decision_ratio:rate6h{model="pricing"} &gt; (6 * 0.001)
+      and
+      job:bad_decision_ratio:rate30m{model="pricing"} &gt; (6 * 0.001)
+    )
+  labels:
+    severity: page
+</code></pre></div></div>
+
+<p>The <code class="language-plaintext highlighter-rouge">0.001</code> is a 99.9% example, not your default. If you cannot define a budget, start with a ticket and a dashboard.</p>
+
+<h2 id="route-by-who-can-fix-it">Route by who can fix it</h2>
+
+<p>Send page-level signals to someone who can roll back or switch a model. Send slow-burn signals to a ticket queue. Include the model version and affected segment in the notification so the responder knows which lever to pull.</p>
+
+<p>Keep customer data out of alerts. A count and a version are enough. Link to a runbook instead of pasting feature values into chat, where retention is looser.</p>
+
+<h2 id="keep-monitoring-from-eating-the-savings">Keep monitoring from eating the savings</h2>
+
+<p>You set out to cut cost, so price the monitoring too. Every label multiplies time series. Every raw feature log consumes storage and indexing. Long retention on high-resolution histograms costs money at the remote-write endpoint.</p>
+
+<p>Sampling is the obvious lever. Keep full-resolution metrics for the business signal and score distribution, then sample diagnostic detail. The trap is low traffic. The SRE workbook warns that low-request services produce misleading burn rates, since one failed request looks like a spike. Aggregate thin segments for detection and keep detail for investigation.</p>
+
+<p>The other cost is human. A noisy alert costs minutes of attention each time. When in doubt, widen the window before tightening the threshold. You detect later and sleep better.</p>
+
+<p>Acting too fast costs too. Automatic rollback on one signal can undo a healthy model when the real fault is an upstream schema change. Require two conditions before a robot reverts: distribution moved and business proxy degraded.</p>
+
+<h2 id="treat-the-drift-store-as-a-data-store">Treat the drift store as a data store</h2>
+
+<p>Logging feature values creates a second copy of customer data. Redact or hash identifiers before they reach the pipeline, and keep raw values in a store with tighter access and shorter retention.</p>
+
+<p>Webhook tokens and drift database passwords belong in a secret store. Kubernetes’ <a href="https://kubernetes.io/docs/concepts/security/secrets-good-practices/">good practices for Secrets</a> explain why credentials in images or plain manifests are a bad idea and why encryption at rest and narrow RBAC matter. Apply the same thinking to whoever can silence alerts: that person can erase the control you built.</p>
+
+<p>For releases, Kubernetes supports <a href="https://kubernetes.io/docs/tutorials/stateless-application/canary-deployment/">canary deployments</a> and <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/">rolling updates</a> that change a subset of pods at a time. Route a small share of traffic to a new model, watch the business proxy on that share, and hold the rollout if the budget burns. You get a longer release in exchange for a bad model touching a small slice of customers.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+<p><strong>Is data drift the same as concept drift?</strong> No. Data drift means inputs or scores moved. Concept drift means the relationship between inputs and the right answer moved. You see the first immediately; the second needs labels.</p>
+
+<p><strong>Do I need a dedicated platform?</strong> Not to start. Histograms, a recording rule, and a job computing a distance from buckets cover one model. A platform earns its place when you have many models and shared baselines.</p>
+
+<p><strong>How often should I rebuild the baseline?</strong> On a schedule you can defend, and after a product change. Refresh too eagerly and a sustained shift becomes normal while your alert goes quiet. Keep the old baseline during the transition.</p>
+
+<p><strong>What if labels arrive months later?</strong> Then accuracy cannot drive operations. Alert on the proxy and keep labels for model review and for checking whether the proxy was any good.</p>
+
+<p><strong>Should drift trigger automatic rollback?</strong> Only with a second condition, such as a degraded business signal, and a tested path back. A rollback that fails halfway is worse than a slow alert.</p>
+
+<p><strong>How small can traffic be?</strong> Smaller than you think, but noise rises sharply. Aggregate thin segments for detection and keep per-segment views for diagnosis. If one request burns a large share of budget, treat that segment as a special case.</p>
+
+<h2 id="where-to-start">Where to start</h2>
+
+<p>Pick one model and one business proxy. Add a version label and a score histogram this week. Set a budget from your history, wire a slow ticket alert first, and promote it to a page once you trust it. Then connect it to a canary rollout so there is something useful to do when it fires.</p>
+
+<p>If you want a second pair of eyes on the plumbing between drift signals and your deployment pipeline, we would be glad to talk. Reach us at https://kubeify.com/contact.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>How to Deploy AI Agents with GitOps and Safe Rollbacks | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How to Deploy AI Agents with GitOps and Safe Rollbacks" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical business guide to how to deploy ai agents with gitops and safe rollbacks" />
+<meta name="twitter:description" property="og:description" content="A practical business guide to how to deploy ai agents with gitops and safe rollbacks" />
+<link rel="canonical" href="http://localhost:4000/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks" />
+<meta property="og:url" content="http://localhost:4000/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-13T10:00:00+05:30" />
+<meta property="article:modified_time" content="2026-11-13T10:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks.webp" />
+<meta name="twitter:title" content="How to Deploy AI Agents with GitOps and Safe Rollbacks" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-11-13T10:00:00+05:30","datePublished":"2026-11-13T10:00:00+05:30","description":"A practical business guide to how to deploy ai agents with gitops and safe rollbacks","headline":"How to Deploy AI Agents with GitOps and Safe Rollbacks","image":"http://localhost:4000/images/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks"},"url":"http://localhost:4000/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/how-to-deploy-ai-agents-with-gitops-and-safe-rollbacks.webp"
+              alt="How to Deploy AI Agents with GitOps and Safe Rollbacks"
+              class="card-img-top rounded"
+              title="How to Deploy AI Agents with GitOps and Safe Rollbacks"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">How to Deploy AI Agents with GitOps and Safe Rollbacks</h1>
+            <time>
+              13 Nov 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>AI agents fail differently from ordinary web services. A release can pass every health check and still send the wrong email, corrupt a CRM record, or charge a card twice. GitOps gives one reviewed history for code, prompts, tools, and infrastructure, plus a rollback path that does not depend on memory.</p>
+
+<h2 id="what-gitops-changes">What GitOps changes</h2>
+
+<p>GitOps is not a product. OpenGitOps defines four principles: desired state is declarative, versioned and immutable, pulled automatically, and continuously reconciled (<a href="https://opengitops.dev/">OpenGitOps</a>). A cluster controller such as Argo CD or Flux watches the repository and applies the difference.</p>
+
+<p>The first benefit is fewer credentials. With Argo CD automated sync, the pipeline does not need direct cluster API access. It commits manifests, and the in-cluster controller syncs them (<a href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/">Argo CD automated sync</a>). A compromised build system does not automatically become production access.</p>
+
+<p>The second is a reviewable record. When an agent misbehaves, compare the running configuration with the previous commit instead of reconstructing events from chat logs. That shortens incidents and makes audits cheaper. Rollback becomes a rehearsed operation, not an emergency project.</p>
+
+<p>GitOps makes desired state explicit, including bad decisions. A controller will deploy an unsafe permission change if a human approved it.</p>
+
+<h2 id="version-the-whole-agent-not-just-the-image">Version the whole agent, not just the image</h2>
+
+<p>The image is one input into an agent’s behavior. The release unit also includes prompts, model version, tool allowlist, retrieval index snapshot, guardrail policy, flags, and scheduled jobs. If any live outside Git, rollback has a hole.</p>
+
+<p>Pin images by digest, not a mutable tag such as <code class="language-plaintext highlighter-rouge">latest</code>. Store prompts as files and review them like code. Record the expected model version, and decide whether an upgrade is a deployment event or a separate experiment. A managed endpoint can change behavior when an alias moves, so pin the version where supported.</p>
+
+<p>The retrieval layer is state too. Rebuilding a vector index from a changed document set can change answers even when the image is identical. Snapshot the index or record the ingestion version, and retain the prior snapshot long enough to restore. Storage is cheaper than reconstructing a corrupted knowledge base during an incident.</p>
+
+<p>Keep model calls out of the reconciliation loop. A controller should compare declarative state and apply it deterministically. Asking an LLM what to deploy makes drift detection and rollback unpredictable, and adds inference cost on every loop.</p>
+
+<h2 id="design-rollback-before-the-first-deployment">Design rollback before the first deployment</h2>
+
+<p>The simplest rollback is a Git revert. Revert the commit, let the controller reconcile, and verify the result. This works for manifests, prompts, and configuration, and leaves an audit trail explaining the reversal.</p>
+
+<p>Argo CD documentation states that rollback cannot be performed against an application with automated sync enabled. You can still roll back, but the GitOps-native path is a Git revert rather than the rollback command. Decide that before an incident.</p>
+
+<p>Kubernetes Deployments add a layer. A Deployment keeps old ReplicaSets under its revision history limit, and <code class="language-plaintext highlighter-rouge">kubectl rollout undo</code> can return the pod template to a prior revision (<a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a>). That helps with a bad image, but not a database migration, a prompt change in a ConfigMap, or an external side effect.</p>
+
+<p>Progressive delivery limits exposure. Argo Rollouts can shift traffic in canary steps and run AnalysisTemplates against metrics such as Prometheus. Failed analysis can abort the rollout and return canary traffic to zero (<a href="https://argo-rollouts.readthedocs.io/en/stable/features/analysis/">Argo Rollouts analysis</a>). One minimal shape:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">strategy</span><span class="pi">:</span>
+  <span class="na">canary</span><span class="pi">:</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">setWeight</span><span class="pi">:</span> <span class="m">10</span>
+      <span class="pi">-</span> <span class="na">pause</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">duration</span><span class="pi">:</span> <span class="nv">10m</span><span class="pi">}</span>
+      <span class="pi">-</span> <span class="na">analysis</span><span class="pi">:</span>
+          <span class="na">templates</span><span class="pi">:</span>
+            <span class="pi">-</span> <span class="na">templateName</span><span class="pi">:</span> <span class="s">success-rate</span>
+</code></pre></div></div>
+
+<p>Define “healthy” before deployment. Error rate alone is weak for an agent that produces plausible but wrong output. Add tool-call failures, human escalations, schema validation failures, duplicate side effects, latency, and cost per completed task.</p>
+
+<p>Database changes need separate discipline. Use expand-and-contract: add a backward-compatible column, deploy code that writes both shapes, backfill, switch reads, then remove the old path. Never combine a destructive schema change with the release that depends on it. Verify point-in-time recovery and test a restore, not just the backup job.</p>
+
+<p>External side effects are hardest. Sending an email, charging a card, or deleting a record cannot be undone by redeploying. Use idempotency keys, an outbox with deduplication, and human approval for irreversible actions. Keep an audit log linking each action to the agent version and deployment revision. When rollback is impossible, the alternative is a tested compensating action.</p>
+
+<p>Provide a kill switch that does not require a deployment. A flag that blocks tool calls, a queue pause, or a traffic-draining rule can stop damage faster than a rollback. Test it during normal operations so it is not theoretical.</p>
+
+<h2 id="security-boundaries-that-survive-automation">Security boundaries that survive automation</h2>
+
+<p>Git becomes a production control plane, so protect it like one. Require pull requests, a reviewer, passing tests, and signed commits where supported. Limit who can merge to the production branch or path. Anyone who can merge can deploy.</p>
+
+<p>The controller usually holds broad permissions. Scope its service account to the namespaces and resource types it manages. Separate production and non-production paths. Do not give every team cluster-admin. Flux Kustomizations support service account impersonation and dependency ordering, which helps build narrower boundaries (<a href="https://fluxcd.io/flux/components/kustomize/kustomizations/">Flux Kustomization</a>).</p>
+
+<p>Do not store plaintext secrets in Git. Kubernetes Secrets are base64-encoded, not encrypted by default, and the project recommends encryption at rest, strict RBAC, and careful handling (<a href="https://kubernetes.io/docs/concepts/security/secrets-good-practices/">Kubernetes Secrets good practices</a>). Use an external secret manager, SOPS, or Sealed Secrets, and keep the key outside the repository. Rotate credentials on schedule and after suspected exposure.</p>
+
+<p>Give each agent its own identity, short-lived credentials, and a narrow tool and network allowlist. Put approval gates before payments, deleting records, or external communications. Scan and sign images, and reject unsigned or vulnerable ones at admission. An agent that executes generated code needs a sandbox with CPU, memory, time, and network limits, not cluster credentials.</p>
+
+<h2 id="the-cost-model-teams-miss">The cost model teams miss</h2>
+
+<p>GitOps tooling is rarely the largest line item, but controllers consume compute and managed services may charge per cluster. Reconciliation frequency affects API load and controller CPU. Argo CD defaults to 120 seconds with jitter up to about three minutes; Flux recommends a minimum of 60 seconds. Faster loops detect drift sooner but cost more.</p>
+
+<p>The bigger cost is inference. GitOps does not make model calls cheaper. Agent cost depends on token volume, retries, context size, and run frequency. Set per-task token and time budgets, cap retries, cache stable results, and use smaller models for routing. Add budget alerts and hard quotas before a runaway loop consumes a month of margin in an afternoon. With an API, track cost per successful task, not per request.</p>
+
+<p>Rollback costs show up in retention. Old images, index snapshots, logs, and backups have a storage price. Keeping too little makes recovery slow or impossible. Define recovery targets for each agent, then retain only what those targets require.</p>
+
+<p>Build versus buy comes down to labor. A managed service can be cheaper than dedicating an engineer to upgrades, backups, and high availability. Self-hosting offers more control and may be required for data residency, but it shifts patching and on-call work to you. Choose based on who will operate it, not list price.</p>
+
+<h2 id="decisions-to-make-before-deployment">Decisions to make before deployment</h2>
+
+<ol>
+  <li>Define the release unit: image digest, prompts, model version, index snapshot, tool policy, flags.</li>
+  <li>Choose rollback: Git revert, rollout undo, or compensating actions.</li>
+  <li>Set blast radius: canary percentage, analysis window, abort metrics.</li>
+  <li>Separate schema migration, and test restore.</li>
+  <li>Scope permissions, keep secrets out of Git, rehearse the kill switch.</li>
+</ol>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+
+<p><strong>Can GitOps roll back an AI model’s behavior?</strong>
+Only for the parts you version. If model version, prompts, tools, and retrieval snapshot are pinned and recorded, reverting them can restore prior behavior. If a provider changes a model behind an alias, or the index changes outside the release process, GitOps cannot guarantee identical output.</p>
+
+<p><strong>Where should secrets live?</strong>
+In a dedicated secret manager, injected at runtime. Encrypted secrets in Git can work for small teams, but key management and rotation still matter. Base64 is not protection.</p>
+
+<p><strong>What should gate a canary?</strong>
+Leading indicators, not just uptime. Combine error rate and latency with invalid tool calls, duplicate actions, human escalations, and cost per task. Pick thresholds you can explain to a business owner.</p>
+
+<p><strong>What about non-deterministic output?</strong>
+You cannot make an LLM deterministic the way you make an image deterministic. You can make the surrounding system reproducible: fixed model versions, fixed prompts, recorded tool responses, seeded tests, and evaluation suites against a known dataset before promotion.</p>
+
+<p>GitOps is valuable because agents are hard to reason about. It gives you one reviewed history, a repeatable apply step, and a rollback path you can practice. To map that to your stack, <a href="https://kubeify.com/contact">talk to Kubeify</a> about your deployment and rollback design.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Deploying AI Agents Securely on Kubernetes: A Practical Guide for Business Owners | Kubeify</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Deploying AI Agents Securely on Kubernetes: A Practical Guide for Business Owners" />
+<meta name="author" content="Shyam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A practical approach to securing AI agents on Kubernetes while keeping infrastructure costs and operational risks in view." />
+<meta name="twitter:description" property="og:description" content="A practical approach to securing AI agents on Kubernetes while keeping infrastructure costs and operational risks in view." />
+<link rel="canonical" href="http://localhost:4000/blog/deploying-ai-agents-securely-on-kubernetes" />
+<meta property="og:url" content="http://localhost:4000/blog/deploying-ai-agents-securely-on-kubernetes" />
+<meta property="og:site_name" content="Kubeify" />
+<meta property="og:image" content="http://localhost:4000/images/blog/deploying-ai-agents-securely-on-kubernetes.webp" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-30T17:00:00+05:30" />
+<meta property="article:modified_time" content="2026-10-30T17:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://localhost:4000/images/blog/deploying-ai-agents-securely-on-kubernetes.webp" />
+<meta name="twitter:title" content="Deploying AI Agents Securely on Kubernetes: A Practical Guide for Business Owners" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Shyam"},"dateModified":"2026-10-30T17:00:00+05:30","datePublished":"2026-10-30T17:00:00+05:30","description":"A practical approach to securing AI agents on Kubernetes while keeping infrastructure costs and operational risks in view.","headline":"Deploying AI Agents Securely on Kubernetes: A Practical Guide for Business Owners","image":"http://localhost:4000/images/blog/deploying-ai-agents-securely-on-kubernetes.webp","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/blog/deploying-ai-agents-securely-on-kubernetes"},"url":"http://localhost:4000/blog/deploying-ai-agents-securely-on-kubernetes"}</script>
+<!-- End Jekyll SEO tag -->
+ <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/blog.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/"><img src="/images/kubeify-logo.png" alt=""/ height="44px;"></a>
+    <button class="navbar-toggler" type="button" id="sidebarCollapse">
+      <!-- <span class="navbar-toggler-icon"></span> -->
+      <span class="icon"></span>
+      <span class="icon"></span>
+      <span class="icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent" >
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="/why-kubernetes">Why Kubernetes</a></li>
+              <li><a class="dropdown-item" href="/karpenter-consulting-for-kubernetes-scaling">Karpenter Consulting For Kubernetes Scaling</a></li>
+              
+              <li><a class="dropdown-item" href="/kubernetes-cost-optimization">kubernetes cost optimization</a></li>
+          </ul>
+        </li>
+
+       
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            style="margin-left: 10px"
+            >&nbsp; Schedule Meeting &nbsp;
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar__wrapper">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sideBar__content">
+      <div id="dismiss">
+        <!-- <i class="fas fa-arrow-left"></i> -->
+        <span class="modal-icon">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="24"
+            height="24"
+            viewBox="0 0 172 172"
+            style="fill: #000000"
+          >
+            <g
+              fill="none"
+              fill-rule="nonzero"
+              stroke="none"
+              stroke-width="1"
+              stroke-linecap="butt"
+              stroke-linejoin="miter"
+              stroke-miterlimit="10"
+              stroke-dasharray=""
+              stroke-dashoffset="0"
+              font-family="none"
+              font-weight="none"
+              font-size="none"
+              text-anchor="none"
+              style="mix-blend-mode: normal"
+            >
+              <path d="M0,172v-172h172v172z" fill="none"></path>
+              <g fill="#000">
+                <path
+                  d="M33.73372,23.59961l-10.13411,10.13411l52.26628,52.26628l-52.26628,52.26628l10.13411,10.13411l52.26628,-52.26628l52.26628,52.26628l10.13411,-10.13411l-52.26628,-52.26628l52.26628,-52.26628l-10.13411,-10.13411l-52.26628,52.26628z"
+                ></path>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <!-- <div class="sidebar-header">
+        <h3>Bootstrap Sidebar</h3>
+      </div> -->
+      <!-- <div class="nav__title">
+        Menu
+      </div> -->
+      <ul class="navbar-nav ml-auto">
+        <!--<li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="servicesDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </a>
+           <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                  <li><a class="dropdown-item" href="/service1">Service 1</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 2</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 3</a></li>
+                  <li><a class="dropdown-item" href="/service1">Service 4</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 5</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 6</a></li>
+                  <li><a class="dropdown-item" href="/service2">Service 7</a></li>
+                  <li><a class="dropdown-item" href="/service3">Service 8</a></li>
+              </ul> 
+        </li>-->
+
+        <li class="nav-item">
+          <a class="nav-link" href="/why-kubernetes">Why Kubernetes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/webinars">Webinars</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link btn cta-button btn-rounded"
+            href="/schedule-meeting"
+            >&nbsp;&nbsp;Schedule Meeting&nbsp;&nbsp;</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <!-- <div id="content">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <button type="button" id="sidebarCollapse" class="btn btn-info">
+          <i class="fas fa-align-left"></i>
+          <span>Toggle Sidebar</span>
+        </button>
+      </div>
+    </nav>
+  </div> -->
+  <!-- Dark Overlay element -->
+  <div class="overlay"></div>
+</div>
+<script src="/js/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // $("#sidebar").mCustomScrollbar({
+    //   theme: "minimal",
+    // });
+
+    $("#dismiss, .overlay").on("click", function () {
+      $("#sidebar").removeClass("active");
+      $(".overlay").removeClass("active");
+    });
+
+    $("#sidebarCollapse").on("click", function () {
+      $("#sidebar").addClass("active");
+      $(".overlay").addClass("active");
+      // $(".collapse.in").toggleClass("in");
+      // $("a[aria-expanded=true]").attr("aria-expanded", "false");
+    });
+
+    // $(window).scroll(function () {
+    //   if ($(document).scrollTop() > $(".navbar").height()) {
+    //     $("header").addClass("sticky_header");
+    //     $(".navbar").addClass("navbar-light bg-white");
+    //   } else {
+    //     $("header").removeClass("sticky_header");
+    //     $(".navbar").removeClass("navbar-light bg-white");
+    //   }
+    // });
+
+    // $(".list-unstyled li.active").removeClass("active");
+    // console.log(
+    //   $("a[href*='" + location.pathname + "']")
+    //     .parent()
+    //     .addClass("active")
+    // );
+    $(".list-unstyled li.active").removeClass("active");
+
+    $(".list-unstyled li a").each(function (i, obj) {
+      console.log(obj.classList.contains("btn"));
+      if (
+        obj.pathname === location.pathname &&
+        !obj.classList.contains("btn")
+      ) {
+        $(".list-unstyled li.active").removeClass("active");
+
+        console.log($(obj).parent().addClass("active"));
+      }
+    });
+
+    // let $parent = $(this).parent();
+    // $parent.addClass("active");
+    // window.location.assign($(this).attr("href"));
+    // e.preventDefault();
+  });
+</script>
+
+<meta name="google-adsense-account" content="ca-pub-4088406505945385" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4088406505945385"
+     crossorigin="anonymous"></script>
+
+      <div class="container mt-5">
+        <div class="row mt-5">
+          <div class="col-lg-8 bg-white p-2 border rounded shadow-sm mt-5 mb-5">
+            <img
+              src="/images/blog/deploying-ai-agents-securely-on-kubernetes.webp"
+              alt="Deploying AI Agents Securely on Kubernetes: A Practical Guide for Business Owners"
+              class="card-img-top rounded"
+              title="Deploying AI Agents Securely on Kubernetes: A Practical Guide for Business Owners"
+            />
+            <h1 class="mt-4" style="color: black;font-size: 35px;">Deploying AI Agents Securely on Kubernetes: A Practical Guide for Business Owners</h1>
+            <time>
+              30 Oct 2026 -
+              <small>Shyam</small>
+            </time>
+            <div class="px-2 mt-4"><p>An AI agent that drafts a customer response is useful. An agent that can also issue refunds, query customer records, and send messages without the right limits can create a very expensive afternoon.</p>
+
+<p>That distinction matters when you move an agent from a promising demo into a live business process. The software needs somewhere to run, but the harder questions are about authority: What can it access? Who approves an action? How do you stop it, and what will you know afterward?</p>
+
+<p>Kubernetes can provide a useful foundation for running agents alongside other applications. It helps teams manage deployments and allocate computing resources. It does not, by itself, decide whether an agent should see a customer record or trust an instruction hidden in a document. Those controls belong in the application and its surrounding services.</p>
+
+<p>Here’s a practical way to approach both sides of the problem without losing sight of cost.</p>
+
+<h2 id="start-with-one-business-process">Start with one business process</h2>
+
+<p>Before choosing infrastructure, pick a job with a clear owner and an observable outcome. A support agent that classifies incoming tickets is a better starting point than one that can independently change billing details.</p>
+
+<p>Write down the systems it needs, the information it will receive, and the actions it may take. For each action, ask what happens if the agent is wrong. Reading a public help article and issuing a refund do not deserve the same permissions.</p>
+
+<p>A sensible first release might allow an agent to read support documents and propose a response for a person to review. Later, after measuring accuracy and failures, the team can decide whether to automate low-risk requests.</p>
+
+<p>This gives you a cost baseline per completed task, including model calls, infrastructure, and human review.</p>
+
+<h2 id="separate-the-agent-from-the-authority-to-act">Separate the agent from the authority to act</h2>
+
+<p>Treat the agent as an application that can make requests, not as a trusted administrator. Give each workload a distinct identity and grant access only to the resources its job requires. Separate development and production credentials, and avoid sharing a broad API key across unrelated agents.</p>
+
+<p>For Kubernetes access, a service account identifies a workload to the cluster. If an agent does not need to call the Kubernetes API, disable automatic token mounting for its Pod. If it does need access, use narrowly scoped role-based access control and review the granted verbs and resources. The <a href="https://kubernetes.io/docs/concepts/security/service-accounts/">Kubernetes service account documentation</a> explains the identity model and token behavior.</p>
+
+<p>External business systems need their own authorization boundary. An agent that can suggest a refund should call a controlled service that checks the user, amount, and approval status before acting. Hiding the refund tool in a prompt is not an access control: the service receiving the request must enforce the rule.</p>
+
+<p>Store credentials outside source code and container images. Use a managed secret store or an appropriately protected Kubernetes Secrets workflow, and plan for rotation and revocation. Kubernetes <a href="https://kubernetes.io/docs/concepts/security/secrets-good-practices/">documents additional protections for Secrets</a>, including access restrictions and encryption at rest. A secret object alone is not a complete security strategy.</p>
+
+<h2 id="harden-the-place-where-the-agent-runs">Harden the place where the agent runs</h2>
+
+<p>Ask your team to build a small, maintained container image, scan it for known vulnerabilities, and deploy an approved image version. Run the process as a non-root user where the application supports it. Prevent privilege escalation and remove unnecessary Linux capabilities. Kubernetes <a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/">Pod Security Standards</a> provide a useful baseline.</p>
+
+<p>The following is an illustrative fragment, not a complete deployment. Your team should test it against the application’s actual user, filesystem needs, and cluster policy:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">spec</span><span class="pi">:</span>
+  <span class="na">automountServiceAccountToken</span><span class="pi">:</span> <span class="kc">false</span>
+  <span class="na">securityContext</span><span class="pi">:</span>
+    <span class="na">runAsNonRoot</span><span class="pi">:</span> <span class="kc">true</span>
+    <span class="na">seccompProfile</span><span class="pi">:</span>
+      <span class="na">type</span><span class="pi">:</span> <span class="s">RuntimeDefault</span>
+  <span class="na">containers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">agent</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">registry.example.com/support-agent:1.0.0</span>
+      <span class="na">securityContext</span><span class="pi">:</span>
+        <span class="na">allowPrivilegeEscalation</span><span class="pi">:</span> <span class="kc">false</span>
+        <span class="na">capabilities</span><span class="pi">:</span>
+          <span class="na">drop</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">ALL"</span><span class="pi">]</span>
+</code></pre></div></div>
+
+<p>The image address is an example, not a real image to deploy. A production definition also needs the actual service account, resource settings, health checks, configuration, and a trusted image reference. A read-only root filesystem is worth considering too, provided the application has a safe location for any files it must write.</p>
+
+<p>Separate environments with namespaces and access policies, but don’t treat a namespace as a complete security boundary. For workloads with stronger isolation needs, discuss dedicated clusters or other isolation mechanisms with your platform team.</p>
+
+<h2 id="limit-network-access-and-tool-access">Limit network access and tool access</h2>
+
+<p>An agent often needs to reach a model provider, an internal knowledge service, or a business API. It rarely needs unrestricted access to every service in the cluster and every destination on the internet.</p>
+
+<p>Start by identifying legitimate network paths. Apply ingress and egress restrictions, then explicitly permit the connections the workload needs, including DNS where applicable. Kubernetes <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">NetworkPolicies</a> require a network plugin that enforces them; creating a policy alone is not enough. Standard policies operate at the network layer, so more specific controls, such as approved domains or API actions, may require an egress gateway or application-layer proxy.</p>
+
+<p>Network controls do not replace tool permissions. An agent might be allowed to reach the billing API but should still be restricted to the right customer, operation, and amount. Put those checks in the service or gateway, record decisions, and require approval for sensitive actions.</p>
+
+<h2 id="plan-for-instructions-hidden-in-business-data">Plan for instructions hidden in business data</h2>
+
+<p>An agent can encounter untrusted instructions in a web page, email, document, or tool response. For example, a document intended as reference material might tell the agent to ignore its rules and send customer information elsewhere. This is commonly called prompt injection. The <a href="https://genai.owasp.org/llm-top-10/">OWASP GenAI Security Project</a> maintains guidance on risks affecting LLM applications.</p>
+
+<p>Treat retrieved content as data rather than a source of authority. Keep system instructions separate from retrieved material, limit which tools the agent can call, and validate tool requests outside the model. For high-impact actions, show a human the proposed action and relevant context before execution.</p>
+
+<p>Test the workflow with malicious content as well as ordinary documents. Ask: Can an instruction in a ticket trigger a tool call? Can the agent access another customer’s data? Can it send information to an unapproved destination? No single prompt or filter guarantees that an agent will resist every attack, so design the surrounding permissions to limit the damage if it fails.</p>
+
+<h2 id="make-cost-a-workload-metric">Make cost a workload metric</h2>
+
+<p>The bill for an agent includes more than Kubernetes nodes. Model requests, repeated tool calls, log storage, network traffic, and human review can all matter. A workflow that retries endlessly may look healthy from the outside while consuming money and producing no useful result.</p>
+
+<p>Track cost per completed task alongside task success, latency, retries, and escalation to a person. Break down model usage by agent and environment. Set limits on request volume, execution time, retries, and token consumption where your application and provider support them. Make sure a failed task stops rather than repeating indefinitely.</p>
+
+<p>Set CPU and memory requests based on measured use, and review limits and autoscaling under realistic load. A low request can cause contention; an excessive request can reserve capacity unnecessarily. A queue-driven agent may need different scaling signals from a web service. Test response times before reducing capacity.</p>
+
+<p>Treat security spend in the same calculation. Human approval and stronger isolation have costs, but so do incidents and rework. The useful question is whether the control matches the potential impact of the action.</p>
+
+<h2 id="give-someone-the-ability-to-stop-and-investigate">Give someone the ability to stop and investigate</h2>
+
+<p>Assign an owner for each agent and its connected tools. Decide who can disable an agent, revoke its credentials, pause a queue, or block a tool. Practice those steps before you need them.</p>
+
+<p>Keep an audit trail of the request, the agent identity, the tool requested, the authorization decision, and the outcome. Avoid logging secrets or unnecessary customer data. Set retention and access rules with your security and legal teams. An audit trail should help answer what happened without becoming another uncontrolled copy of sensitive information.</p>
+
+<p>Regularly review completed tasks and rejected actions. When adding a tool or data source, reassess permissions and repeat the attack tests.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+
+<h3 id="do-we-need-kubernetes-to-run-an-ai-agent">Do we need Kubernetes to run an AI agent?</h3>
+
+<p>No. A simple managed application platform or server may be easier for a small workload. Kubernetes becomes more attractive when your team already operates it or needs its deployment and resource-management capabilities across multiple services. Include the operational effort in the comparison.</p>
+
+<h3 id="does-kubernetes-protect-against-prompt-injection">Does Kubernetes protect against prompt injection?</h3>
+
+<p>No. Kubernetes can help restrict the workload’s identity and environment, but prompt injection happens at the application and data boundary. Tool authorization, input handling, monitoring, and human approval still matter.</p>
+
+<h3 id="should-every-agent-run-in-a-separate-cluster">Should every agent run in a separate cluster?</h3>
+
+<p>Not necessarily. Separation depends on data sensitivity, permissions, customers, regulatory obligations, and the consequences of compromise. Start with a threat assessment, then choose isolation that your team can operate and verify.</p>
+
+<h3 id="how-can-we-control-agent-costs-without-slowing-everything-down">How can we control agent costs without slowing everything down?</h3>
+
+<p>Measure cost and latency per successful task first. Then test changes such as smaller models for simpler requests, bounded retries, and workload-specific scaling. Keep quality and customer response time in the evaluation; the cheapest individual call may not produce the cheapest completed task.</p>
+
+<h3 id="what-should-we-do-first">What should we do first?</h3>
+
+<p>Choose one narrow workflow, name an owner, inventory its data and tools, and define approval rules. Have your engineering team deploy it with limited access and measure the results before granting broader authority.</p>
+
+<h2 id="build-a-safer-rollout">Build a safer rollout</h2>
+
+<p>If you’re planning an AI agent deployment or want to review the security and running costs of an existing Kubernetes platform, <a href="https://kubeify.com/contact">contact Kubeify</a>. We can help you assess the workload, identify practical controls, and plan the next step.</p>
+</div>
+          </div>
+
+          <!-- RIGHT: Related Posts -->
+          <div class="col-lg-4 mt-5">
+
+              <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                <a href="/kubernetes-cost-optimization">
+                  <img src="/images/kubeify-copilot-illustration.png" alt="Kubernetes Cost Optimization" class="card-img-top rounded">
+                </a>
+              </div>
+            </div>
+
+             <!-- Tag/Categories Section -->
+            <div class="mb-4 p-3 border rounded bg-white d-none d-md-block">
+              <h4 class="fw-bold mb-3">Tags</h4>
+              
+              <div class="list-inline mb-0 d-flex flex-wrap gap-2">
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  AWS Cost
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  CICD
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  DevOps, MLOps, AI
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  Kubernetes
+                </span>
+                
+                <span class="badge bg-secondary mb-1 w-auto align-self-start">
+                  platform engineering
+                </span>
+                
+              </div>
+            </div>
+
+            <div class="p-3 mb-4 border rounded bg-white shadow-sm">
+              <h4 class="fw-bold mb-3">More in Kubernetes</h4>
+                
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-use-kubernetes-network-policies-to-contain-a-compromised-ai-agent"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Use Kubernetes Network Policies to Contain a Compromised AI Agent</a
+                >
+                <small class="text-muted"
+                  >25 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-up-an-ai-agent-kill-switch-for-cost-and-security-emergencies"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner's Guide to Setting Up an AI Agent Kill Switch for Cost and Security Emergencies</a
+                >
+                <small class="text-muted"
+                  >24 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/a-business-owner-s-guide-to-setting-mlops-model-approval-gates-before-production-deployment"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >A Business Owner’s Guide to Setting MLOps Model Approval Gates Before Production Deployment</a
+                >
+                <small class="text-muted"
+                  >23 December 2026</small
+                >
+              </div>
+              
+              <div class="mb-3">
+                <a
+                  href="/blog/how-business-owners-can-control-kubernetes-network-egress-costs-before-they-inflate-the-cloud-bill"
+                  class="text-decoration-none text-dark fw-semibold d-block"
+                  >How Business Owners Can Control Kubernetes Network Egress Costs Before They Inflate the Cloud Bill</a
+                >
+                <small class="text-muted"
+                  >22 December 2026</small
+                >
+              </div>
+              
+            </div>
+
+           
+          </div>
+        </div>
+      </div>
+
+    <!-- <div class="bg-light pt-5 pb-5 work-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <div class="media">
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            class="mr-4 rounded-circle"
+            width="120"
+            alt="yaron-oren"
+          />
+          <div class="align-self-center msg-txt-18 font-italic mt-4 mt-md-0">
+            Kubeify's team <b>decrease the time</b> it takes to adopt open
+            source technology while enabling consistent application environments
+            across deployments...letting our developers focus on application
+            code while improving speed and quality of our releases.<br />
+            <b>- Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<section class="bg-light py-5 work-hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+          <!-- Client Image -->
+          <img
+            src="/images/clients/yaron-oren.jpeg"
+            alt="Yaron Oren"
+            class="rounded-circle"
+            width="120"
+            height="120"
+          />
+          <!-- Testimonial Text -->
+          <div class="fst-italic">
+            <p class="mb-2 fs-5">
+              Kubeify's team <strong>decrease the time</strong> it takes to
+              adopt open source technology while enabling consistent application
+              environments across deployments... letting our developers focus on
+              application code while improving speed and quality of our
+              releases.
+            </p>
+            <p class="mb-0 fw-semibold">
+              – Yaron Oren, Founder Maverick.ai (acquired by OutboundWorks)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light py-4">
+  <div class="container">
+    <div class="looking-details-wraper">
+      <div class="looking-details-content">
+        <h4>Ready to get started?</h4>
+        <p>
+          Let us know what you are working on? <br />
+          We would help you to build a
+          <b>fault tolerant, secure and scalable system</b> over kubernetes.
+        </p>
+        <a class="btn schedule-btn" href="/contact"
+          >Contact Us</a
+        >
+      </div>
+      <div class="looking-details-image">
+        <img
+          src="/images/home-cta2.png"
+          alt="formore-details"
+          data-lazy-src="/images/home-cta2.png"
+          height="350px"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+ 
+    <div class="footer bg-dark">
+      <div class="container py-5">
+        <div class="footer-top">
+          <div class="footer-logo-section">
+            <div class="brand-text">Kubeify</div>
+            <div class="footer-description py-2">
+              We unleash growth by helping companies adopt cloud native
+              technologies with our products and services!
+            </div>
+            <div class="footer-social-icons d-flex py-2">
+              <a href="https://www.linkedin.com/company/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="https://x.com/kubeify" target="_blank" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@kubeifyk8s45/videos" class="footer-social-icon" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-badges">
+            <img src="/images/kubernetes-certified-engineers.svg" alt="kubernetes certified engineers" class="footer-badge" />
+            <img src="/images/gcp-cloud-certified-developer.png" alt="gcp cloud certified developer" class="footer-badge" />
+            <img src="/images/aws-certified-cloud-practitioner.png" alt="aws certified cloud practitioner" class="footer-badge" />
+            <img src="/images/partners/digitalocean.png" alt="digital ocean" class="footer-badge" />
+            <img src="/images/partners/docker.png" alt="docker" class="footer-badge" />
+          </div>
+        </div>
+
+
+
+        
+      </div>
+    </div>
+    <div class="lower-footer text-center py-2">
+    <span class="d-inline-block copyright">
+      Copyright © <span id="year">2025</span> Kubeify (A CodeCrux Company). All Rights Reserved.
+    </span>
+  </div>
+    <!-- Year Updater -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery + Bootstrap (if not already included) -->
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/app.js"></script>
+
+    <!-- Google Analytics (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-142118821-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "UA-142118821-1");
+    </script>
+
+    <!-- HubSpot Embed Code -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/7280691.js"
+    ></script>
+  </body>
+</html>
+
+  </body>
+</html>

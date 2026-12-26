@@ -10,6 +10,7 @@ author: Shyam Mohan K
 category: CICD
 date: 2025-07-19T14:18:00.000+05:30
 ---
+{% raw %}
 Reducing CI pipeline time in **GitHub Actions** is essential for maintaining **high developer velocity**, improving feedback loops, and cutting down cloud resource costs. Here’s a detailed approach with **strategies and best practices**:
 
 ---
@@ -417,7 +418,7 @@ Set the following in your GitHub repository secrets:
 * `KUBECONFIG_BASE64` (your base64 encoded kubeconfig)
 * `GITHUB_TOKEN`
 * Optional: `ARGOCD_TOKEN`, `ARGOCD_SERVER` for ArgoCD CLI integration
-
+{% endraw %}
 
 
 
