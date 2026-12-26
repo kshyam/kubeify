@@ -40,9 +40,7 @@
     <div class="mt-5">{{ content }}</div>
 
     {% include footer.html %}
-    <!-- Include Modal Partial -->
-    {% include modal.html %} {% include cookie-consent.html %}
+    {% include cookie-consent.html %}
     <script src="{{ '/js/cookie-consent.js' | relative_url }}"></script>
-    <script src="{{ '/js/modal.js' | relative_url }}"></script>
   </body>
 </html>
